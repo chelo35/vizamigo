@@ -763,14 +763,20 @@ const CountryPageInner: React.FC<Props & { data: CountryBundle }> = ({ code, pas
   const stayText = getStayDurationText(item?.v || 'v', item?.cat || 'visa', lang);
   const answer = generateDirectAnswerSnippet(name, passName, item?.cat || 'visa', stayText, !!item?.id, lang);
   const h1Rest = getCountryNaturalH1(name, lang).replace(name, '').replace(/^[\s,]+|[\s,]+$/g, '');
-  const faq: { q: string; a: string }[] = [
+  // ikili pasaport sayfası (/:dil/:ülke/:pasaport): yalnızca bu ikiliye özgü içerik; genel ülke rehberi düz ülke sayfasında
+  const pair = !!pinnedPassport && pinnedPassport !== code;
+  const faqFixed: { q: string; a: string }[] = [
     { q: l(`${passName} vatandaşları ${trDat(name)} vizesiz gidebilir mi?`, `Do ${passName} citizens need a visa for ${name}?`, `Brauchen Staatsbürger aus ${passName} ein Visum für ${name}?`, `¿Necesitan visado los ciudadanos de ${passName} para ${name}?`, `Нужна ли виза ${ruIn(name, 'acc')} гражданам ${ruOf(passName)}?`, `Cidadãos de ${passName} precisam de visto para ${name}?`), a: answer },
     { q: l(`${trLoc(name)} ne kadar kalabilirim?`, `How long can I stay in ${name}?`, `Wie lange darf ich in ${name} bleiben?`, `¿Cuánto tiempo puedo quedarme en ${name}?`, `Сколько можно находиться ${ruIn(name, 'loc')}?`, `Quanto tempo posso ficar em ${name}?`), a: days ? l(`${passName} pasaportuyla tek seferde ${stayText} kalabilirsin.`, `With ${enArticle(passName)} ${passName} passport you can stay ${stayText} per visit.`, `Mit diesem Pass bis zu ${stayText} pro Aufenthalt.`, `Con este pasaporte hasta ${stayText} por visita.`, `С этим паспортом до ${stayText} за визит.`, `Com este passaporte, até ${stayText} por visita.`) : stayText },
     { q: l(`${trDat(name)} gitmek için en iyi zaman ne?`, `When is the best time to visit ${name}?`, `Wann ist die beste Reisezeit für ${name}?`, `¿Cuándo es mejor visitar ${name}?`, `Когда лучше ехать ${ruIn(name, 'acc')}?`, `Qual a melhor época para visitar ${name}?`), a: enc.tourism.bestSeasons || insights.bestMonths },
     { q: l(`${trLoc(name)} hangi priz kullanılıyor?`, `Which plug type does ${name} use?`, `Welcher Steckertyp gilt in ${name}?`, `¿Qué enchufe se usa en ${name}?`, `Какие розетки ${ruIn(name, 'loc')}?`, `Qual é o tipo de tomada em ${name}?`), a: `${intel.plugs.types.join(', ')} · ${intel.plugs.voltage} ${intel.plugs.frequency}. ${intel.plugs.socketDesc}` },
     { q: l(`${trLoc(name)} acil durum numarası kaç?`, `What is the emergency number in ${name}?`, `Wie lautet die Notrufnummer in ${name}?`, `¿Cuál es el número de emergencias en ${name}?`, `Какой номер экстренных служб ${ruIn(name, 'loc')}?`, `Qual é o número de emergência em ${name}?`), a: [emergency.general && `${l('Genel', 'General', 'Allgemein', 'General', 'Общий', 'Geral')}: ${emergency.general}`, emergency.police && `${l('Polis', 'Police', 'Polizei', 'Policía', 'Полиция', 'Polícia')}: ${emergency.police}`, emergency.ambulance && `${l('Ambulans', 'Ambulance', 'Rettung', 'Ambulancia', 'Скорая', 'Ambulância')}: ${emergency.ambulance}`].filter(Boolean).join(' · ') },
     { q: l(`${trLoc(name)} musluk suyu içilir mi?`, `Is tap water safe to drink in ${name}?`, `Ist Leitungswasser in ${name} trinkbar?`, `¿Se puede beber agua del grifo en ${name}?`, `Можно ли пить воду из-под крана ${ruIn(name, 'loc')}?`, `Dá para beber água da torneira em ${name}?`), a: intel.waterAndHealth.tapWaterDesc },
-    { q: l(`${trLoc(name)} bahşiş veriliyor mu?`, `Should I tip in ${name}?`, `Gibt man in ${name} Trinkgeld?`, `¿Se deja propina en ${name}?`, `Принято ли оставлять чаевые ${ruIn(name, 'loc')}?`, `É costume dar gorjeta em ${name}?`), a: `${intel.tipping.custom}${intel.tipping.note ? ' ' + intel.tipping.note : ''}` },
+    { q: l(`${trLoc(name)} bahşiş veriliyor mu?`, `Should I tip in ${name}?`, `Gibt man in ${name} Trinkgeld?`, `¿Se deja propina en ${name}?`, `Принято ли оставлять чаевые ${ruIn(name, 'loc')}?`, `É costume dar gorjeta em ${name}?`), a: `${intel.tipping.custom}${intel.tipping.note ? ' ' + intel.tipping.note : ''}` }
+  ];
+  const faq: { q: string; a: string }[] = [
+    // ikili sayfada genel sorular yok; vize/kalış cevabı zaten üstteki kısa cevapta (yapılandırılmış veri de aynı kuralı izler)
+    ...(pair ? [] : faqFixed),
     ...getExtraFaq(code, language, passport).map((f) => ({ q: f.q, a: f.h ? `${f.a} (${l('Kaynak', 'Source', 'Quelle', 'Fuente', 'Источник', 'Fonte')}: ${f.h})` : f.a })),
     ...getPassportFaq(code, passport, language)
   ].filter((f) => f.a);
@@ -795,8 +801,8 @@ const CountryPageInner: React.FC<Props & { data: CountryBundle }> = ({ code, pas
             <tr><th>{l('Günlük bütçe', 'Daily budget', 'Tagesbudget', 'Presupuesto', 'Бюджет', 'Orçamento')}</th><td>{usd(insights.livingCosts.dailyBudgetBackpackerUsd)} – {usd(insights.livingCosts.dailyBudgetMidrangeUsd)}</td><th>{l('Mobil internet', 'Mobile data', 'Mobil', 'Móvil', 'Интернет', 'Celular')}</th><td>{insights.internet.mobileSpeedMbps} Mbps</td></tr>
           </tbody>
         </table>
-        <h2>{itin.routeName}</h2>
-        <ol>{itin.stops.map((st) => <li key={st.stopNumber}><b>{st.name}</b> ({st.durationBadge || st.recommendedDuration}){st.highlights?.length ? ` — ${st.highlights.join(', ')}` : ''}</li>)}</ol>
+        {!pair && <h2>{itin.routeName}</h2>}
+        {!pair && <ol>{itin.stops.map((st) => <li key={st.stopNumber}><b>{st.name}</b> ({st.durationBadge || st.recommendedDuration}){st.highlights?.length ? ` — ${st.highlights.join(', ')}` : ''}</li>)}</ol>}
         <p style={{ fontSize: 11 }}>vizamigo.com · {new Date().toLocaleDateString(language)}</p>
       </div>
       <CountryHero code={code} passport={passport} onBack={onBack} />
@@ -814,7 +820,7 @@ const CountryPageInner: React.FC<Props & { data: CountryBundle }> = ({ code, pas
           <span className={`vz-ic tone-${passport === code ? 'ok' : visaTone(item)}`}><Icon name={passport !== code && visaTone(item) === 'warn' ? 'doc' : 'check'} size={22} /></span>
           <div className="vz-stack" style={{ gap: 6 }}>
             <b>{l(`${getCountryName(passport, language)} pasaportuyla ${name}`, `${name} with ${enArticle(getCountryName(passport, language))} ${getCountryName(passport, language)} passport`, `${name} mit Pass: ${getCountryName(passport, language)}`, `${name} con pasaporte de ${getCountryName(passport, language)}`, `${name}: паспорт ${getCountryName(passport, language)}`, `${name} com passaporte de ${getCountryName(passport, language)}`)}</b>
-            <p>{passport === code ? l('Bu senin kendi ülken: vize gerekmez, kimlik kartın ya da pasaportunla girersin.', 'This is your own country: no visa needed, you enter with your ID card or passport.', 'Das ist dein eigenes Land: kein Visum nötig, Einreise mit Ausweis oder Pass.', 'Es tu propio país: no necesitas visado, entras con tu documento de identidad o pasaporte.', 'Это ваша страна: виза не нужна, въезд по удостоверению личности или паспорту.', 'É o seu próprio país: você não precisa de visto e entra com seu documento de identidade ou passaporte.') : answer}</p>
+            <p>{passport === code ? l('Bu senin kendi ülken: vize gerekmez, kimlik kartın ya da pasaportunla girersin.', 'This is your own country: no visa needed, you enter with your ID card or passport.', 'Das ist dein eigenes Land: kein Visum nötig, Einreise mit Ausweis oder Pass.', 'Es tu propio país: no necesitas visado, entras con tu documento de identidad o pasaporte.', 'Это ваша страна: виза не нужна, въезд по удостоверению личности или паспорту.', 'É o seu próprio país: você não precisa de visto e entra com seu documento de identidade ou passaporte.') : pair ? answer.replace(/\s+[^.;]+;[^.;]*\.\s*$/, '') : answer}</p>
             {passport !== code && (() => {
               const kg = keyGuidesForCountry(code, language, passport, item?.cat).slice(0, 3);
               return (
@@ -834,7 +840,7 @@ const CountryPageInner: React.FC<Props & { data: CountryBundle }> = ({ code, pas
         </section>
         {isNew && <TripBar passport={passport} trip={trip} setTrip={setTrip} onOpenPassport={onOpenPassport} />}
         {(() => {
-          const br = getPassportBrief(code, passport, language);
+          const br = getPassportBrief(code, passport, language, pair);
           if (!br) return null;
           const lg = language as SupportedLanguage;
           return (
@@ -897,7 +903,7 @@ const CountryPageInner: React.FC<Props & { data: CountryBundle }> = ({ code, pas
           );
         })()}
 
-        {guidesForCountry(code, language, passport).filter((g) => (g !== 'greek_islands_visa' || passport === 'TR') && (g !== 'schengen_documents' || item?.cat === 'visa') && (g !== 'etias' || item?.cat !== 'visa') && (g !== 'us_visa' || item?.cat === 'visa') && (g !== 'esta' || item?.cat !== 'visa') && (g !== 'uk_eta' || item?.cat !== 'visa')).length > 0 && (
+        {!pair && guidesForCountry(code, language, passport).filter((g) => (g !== 'greek_islands_visa' || passport === 'TR') && (g !== 'schengen_documents' || item?.cat === 'visa') && (g !== 'etias' || item?.cat !== 'visa') && (g !== 'us_visa' || item?.cat === 'visa') && (g !== 'esta' || item?.cat !== 'visa') && (g !== 'uk_eta' || item?.cat !== 'visa')).length > 0 && (
           <List>
             {guidesForCountry(code, language, passport).filter((g) => (g !== 'greek_islands_visa' || passport === 'TR') && (g !== 'schengen_documents' || item?.cat === 'visa') && (g !== 'etias' || item?.cat !== 'visa') && (g !== 'us_visa' || item?.cat === 'visa') && (g !== 'esta' || item?.cat !== 'visa') && (g !== 'uk_eta' || item?.cat !== 'visa')).map((g) => (
               <a key={g} className="vz-row link" href={`/${language}/info/${g}`}>
@@ -918,6 +924,17 @@ const CountryPageInner: React.FC<Props & { data: CountryBundle }> = ({ code, pas
         </div>
         <FollowCountry code={code} name={name} passport={passport} />
 
+        {pair ? (
+          <section className="vz-home-sec vz-general-link">
+            <p>
+              <a href={buildLocalizedPath(language as SupportedLanguage, 'explore', code)} onClick={(e) => { e.preventDefault(); onOpenCountry(code); }}>
+                {l('Genel ülke rehberi', 'General country guide', 'Allgemeiner Reiseführer', 'Guía general del país', 'Общий гид по стране', 'Guia geral do país')}: {name} ›
+              </a>
+            </p>
+            <p className="vz-muted">{l('Gezilecek yerler, rota, yemek, priz, bütçe ve harita genel ülke sayfasında.', 'Places to see, itinerary, food, plugs, budget and map are on the general country page.', 'Sehenswürdigkeiten, Route, Essen, Stecker, Budget und Karte findest du auf der allgemeinen Länderseite.', 'Lugares, ruta, comida, enchufes, presupuesto y mapa están en la página general del país.', 'Достопримечательности, маршрут, еда, розетки, бюджет и карта — на общей странице страны.', 'Lugares, roteiro, comida, tomadas, orçamento e mapa estão na página geral do país.')}</p>
+          </section>
+        ) : (
+          <>
         <section className="vz-home-sec">
           <SecHead
             eyebrow={name}
@@ -937,6 +954,8 @@ const CountryPageInner: React.FC<Props & { data: CountryBundle }> = ({ code, pas
             </div>
           </div>
         </section>
+          </>
+        )}
 
 
           </>

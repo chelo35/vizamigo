@@ -24,6 +24,7 @@ import { LANG_PASS, PASSPORT_PAGES } from '../data/passportPages';
 import { topPlaces } from '../data/topPlaces';
 import { ptArticles } from '../i18n/ptArticles';
 import { lText } from '../i18n';
+import { GUIDE_META, getGuide, type GuideId } from '../data/guides';
 /** İngilizce belirsiz tanımlık: "an Indian…" değil ülke adıyla "an India passport" → "an" ünlüyle başlayan adlarda. */
 export const enArticle = (w: string): 'a' | 'an' => (/^(?:[AEIO]|Uz)/.test(w) ? 'an' : 'a');
 
@@ -48,7 +49,8 @@ const dateStr = (iso: string, lang: string) => {
 };
 const stay = (v: string, lang: string) => (/^\d+$/.test(v) ? pick(lang, [`${v} gün`, `${v} days`, `${v} Tage`, `${v} días`, `${v} дн.`, `${v} dias`]) : '');
 
-export function getPassportBrief(code: string, pass: string, lang: string): PassportBrief | null {
+/** withPermit: dijital izin satırı yalnızca ikili pasaport sayfalarında (düz ülke sayfaları değişmesin). */
+export function getPassportBrief(code: string, pass: string, lang: string, withPermit = false): PassportBrief | null {
   if (!code || !pass || code === pass) return null;
   const C = getCountryName(code, lang);
   const P = getCountryName(pass, lang);
@@ -61,6 +63,23 @@ export function getPassportBrief(code: string, pass: string, lang: string): Pass
     const s = stay(item.v, lang);
     const badge = getCategoryBadgeLabel(item as never, lang);
     rows.push({ k: pick(lang, ['Giriş', 'Entry', 'Einreise', 'Entrada', 'Въезд', 'Entrada']), v: s && !badge.includes(item.v) ? `${badge} · ${s}` : badge });
+  }
+
+  // 1b) dijital seyahat izni: yalnızca doğrulanmış rehberi olan izinler (ETIAS, UK ETA, ESTA); tahmin yok.
+  //     ETIAS: Schengen ülkesi, vize gerekmiyor, kimlikle giriş yok ve pasaport Schengen ülkesi değil.
+  if (item && withPermit) {
+    const sch = GUIDE_META.etias.countries;
+    const permit: GuideId | '' =
+      code === 'GB' && item.cat === 'eta' ? 'uk_eta'
+        : code === 'US' && item.cat === 'eta' ? 'esta'
+          : sch.includes(code) && item.cat !== 'visa' && !item.id && !sch.includes(pass) ? 'etias'
+            : '';
+    const okLang = permit && (!GUIDE_META[permit].langs || GUIDE_META[permit].langs!.includes(lang));
+    if (permit && okLang) {
+      const g = getGuide(permit, lang);
+      const v = (g.answer || '').split(/(?<=[.!?])\s+/).slice(0, 2).join(' ').trim();
+      if (v) rows.push({ k: pick(lang, ['Dijital seyahat izni', 'Digital travel authorisation', 'Digitale Reisegenehmigung', 'Autorización de viaje digital', 'Электронное разрешение на въезд', 'Autorização de viagem digital']), v, href: `/${lang}/info/${permit}`, linkText: g.title.replace(/\s*\|\s*Vizamigo\s*$/, '') });
+    }
   }
 
   // 2) ters yön (karşılıklılık)

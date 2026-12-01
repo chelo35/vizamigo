@@ -432,6 +432,7 @@ async function main() {
       return h;
     };
     // ülke sayfaları: dilin ana pasaportu (tr→TR, en→US, de→DE, es→ES, ru→RU) + pasaporta özel sayfalar
+    const GEN_GUIDE: Record<string, string> = { tr: 'Genel ülke rehberi', en: 'General country guide', de: 'Allgemeiner Reiseführer', es: 'Guía general del país', ru: 'Общий гид по стране', pt: 'Guia geral do país' };
     const renderCountry = (code: string, pass: string, passPage: boolean) => {
       const relPath = passPage ? buildPassportPath(lang as never, code, pass) : buildLocalizedPath(lang as never, 'explore', code);
       const ppList = PASSPORT_PAGES[lang as 'en'].filter((p) => p !== code && p !== pass);
@@ -479,7 +480,7 @@ async function main() {
         return `<p class="vzs-trust">${esc(w[0])} · ${esc(w[1])}: ${esc(when)} · ${esc(w[2])}: ${esc(src || w[3])} · <a href="/${lang}/info/standards">${esc(w[4])}</a> · <a href="/${lang}/info/mission">${esc(w[5])}</a></p>`;
       })();
       // pasaporta özel özet: her pasaport–ülke sayfasını gerçekten farklı kılan bilgiler
-      const br = getPassportBrief(code, pass, lang);
+      const br = getPassportBrief(code, pass, lang, passPage);
       const briefHtml = br
         ? `<section class="vzs-brief"><h2>${esc(br.title)}</h2><p>${esc(br.intro)}</p><dl>${br.rows.map((r) => `<dt>${esc(r.k)}</dt><dd>${esc(r.v)}${r.href ? ` · <a href="${esc(r.href)}" rel="noopener">${esc(r.linkText || r.href)}</a>` : ''}</dd>`).join('')}</dl>${br.compare.length > 1 ? `<h3>${esc(br.compareTitle)}</h3><ul>${br.compare.map((c) => `<li>${c.current ? `<b>${esc(c.name)}</b>` : `<a href="${c.pass === LANG_PASS[lang as 'en'] ? buildLocalizedPath(lang as never, 'explore', code) : buildPassportPath(lang as never, code, c.pass)}">${esc(c.name)}</a>`}: ${esc(c.label)}</li>`).join('')}</ul>` : ''}</section>`
         : '';
@@ -507,7 +508,10 @@ async function main() {
           const s720 = getOptimizedImageUrl(v.image, { width: 720 });
           return `<section class="vzs-chero"><img src="${s720}" srcset="${s480} 480w, ${s720} 720w" sizes="100vw" alt="${esc([name, v.landmark].filter(Boolean).join(': '))}" fetchpriority="high" /><div class="vzs-wrap vzs-chero-in">${eyebrow(lang, [EYEBROW[lang], region])}${h1(name, meta.h1.replace(name, '').replace(/^[\s:—–-]+|[\s:—–-]+$/g, '').replace(/\s+(?:(?:de|para|por|en|em)(?:\s+(?:o|a|os|as|el|la|los|las))?|do|da|dos|das|no|na|nos|nas)$/i, '').trim())}${cap ? `<p>${esc(capitalName(code, lang, cap))}</p>` : ''}</div></section>`;
         })(),
-        nav: navBlock(lang, `${lead(meta.description)}${trustHtml}${briefHtml}${factsHtml(code, lang)}${festHtml(code, lang)}${wtgHtml(code, lang)}${faqHtml}${guideNav}${ppNav}<p>${homeLink(lang)} · ${tabLinks(lang)}</p>${near.length ? `<h2>${esc(UI[lang].region)}</h2><p>${countryLinks(lang, near)}</p>` : ''}`)
+        // ikili pasaport sayfası: genel ülke/turizm rehberi yok (düz ülke sayfasında); yalnızca bu ikiliye özgü özet + SSS + genel rehbere tek bağlantı
+        nav: navBlock(lang, passPage
+          ? `${lead(meta.description)}${trustHtml}${briefHtml}${faqHtml}<p><a href="${buildLocalizedPath(lang as never, 'explore', code)}">${esc(GEN_GUIDE[lang] || GEN_GUIDE.en)}: ${esc(name)}</a></p>${guideNav}${ppNav}<p>${homeLink(lang)} · ${tabLinks(lang)}</p>`
+          : `${lead(meta.description)}${trustHtml}${briefHtml}${factsHtml(code, lang)}${festHtml(code, lang)}${wtgHtml(code, lang)}${faqHtml}${guideNav}${ppNav}<p>${homeLink(lang)} · ${tabLinks(lang)}</p>${near.length ? `<h2>${esc(UI[lang].region)}</h2><p>${countryLinks(lang, near)}</p>` : ''}`)
       })));
       n++;
     };
