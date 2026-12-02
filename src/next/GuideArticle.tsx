@@ -112,7 +112,6 @@ export const GuideArticle: React.FC<{ id: GuideId }> = ({ id }) => {
               return (
                 <React.Fragment key={k}>
                   <Row lead={<PartnerLogo id="safetywing" />} title={l('Seyahat sağlık sigortası', 'Travel medical insurance', 'Reisekrankenversicherung', 'Seguro médico de viaje', 'Медицинская страховка', 'Seguro saúde de viagem')} sub={l('SafetyWing · Schengen için en az 30.000 € teminat', 'SafetyWing', 'SafetyWing', 'SafetyWing', 'SafetyWing', 'SafetyWing')} href={tpLinks.safetywing()} />
-                  <Row lead={<PartnerLogo id="hellosafe" />} title={l('Sigortaları karşılaştır', 'Compare travel insurance', 'Versicherungen vergleichen', 'Comparar seguros', 'Сравнить страховки', 'Comparar seguros')} sub="HelloSafe" href={tpLinks.hellosafe()} />
                 </React.Fragment>
               );
             if (k === 'flights') return <Row key={k} lead={<PartnerLogo id="aviasales" />} title={l('Uçuşlar', 'Flights', 'Flüge', 'Vuelos', 'Авиабилеты', 'Voos')} sub="Aviasales" href={tpLinks.flights(language === 'tr' ? 'IST' : undefined, plan.to)} />;

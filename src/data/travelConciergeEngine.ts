@@ -545,12 +545,6 @@ export function getCountryConciergePlan(
       tEn: 'Medical cover for travellers and nomads; you can buy it even after your trip has started',
       cTr: 'Sigorta fiyatı al', cEn: 'Get a quote'
     }, undefined, 'teal'),
-    node('hellosafe', 'essentials', 3, tpLinks.hellosafe(), {
-      bTr: 'Sigorta karşılaştır', bEn: 'Compare insurance',
-      tTr: 'Seyahat sigortalarını 20+ dilde karşılaştır; kredi kartının neyi kapsadığını da gösterir',
-      tEn: 'Compare travel insurance in 20+ languages; also checks what your card already covers',
-      cTr: 'Karşılaştır', cEn: 'Compare'
-    }, undefined, 'amber'),
     node('airhelp', 'essentials', 4, tpLinks.airhelp(), {
       bTr: '600 €’ya kadar', bEn: 'Up to €600',
       tTr: 'Uçuşun gecikti, iptal oldu ya da bagajın kayboldu mu? Tazminatını talep et',

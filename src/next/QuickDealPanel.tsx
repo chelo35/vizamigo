@@ -170,7 +170,6 @@ const QuickDealPanel: React.FC<{ kind: DealKind; passport: string; destination: 
     : '';
   const visaPicks: PickItem[] = [
     { id: 'safetywing', url: tpLinks.safetywing() },
-    { id: 'hellosafe', url: tpLinks.hellosafe() },
     { id: 'booking', url: stay22('booking', { address: `${city}, ${getCountryName(to, 'en')}`, campaign: 'quick_visa' }) },
     { id: 'aviasales', url: tpLinks.flights(fromIata, toIata) }
   ];

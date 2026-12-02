@@ -367,8 +367,7 @@ export const BookingHub: React.FC<{ code: string; trip: Trip; mustSee?: string[]
     { id: 'intui', url: 'https://intui.travel/' }
   ];
   const insPicks: PickItem[] = [
-    { id: 'safetywing', url: tpLinks.safetywing() },
-    { id: 'hellosafe', url: tpLinks.hellosafe() }
+    { id: 'safetywing', url: tpLinks.safetywing() }
   ];
   const short = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString(loc, { day: 'numeric', month: 'short' });
   const dates = `${short(trip.d1)} – ${short(trip.d2)}`;
