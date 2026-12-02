@@ -43,7 +43,7 @@ export const PARTNERS: Record<string, P> = {
   twelvego: { n: '12Go', c: 'train' }, omio: { n: 'Omio', c: 'train' }, italiarail: { n: 'Italiarail', c: 'train' },
   ferryhopper: { n: 'Ferryhopper', c: 'ferry' },
   airalo: { n: 'Airalo', c: 'esim' }, yesim: { n: 'Yesim', c: 'esim' }, saily: { n: 'Saily', c: 'esim' }, gigsky: { n: 'GigSky', c: 'esim' },
-  drimsim: { n: 'Drimsim', c: 'esim' }, nomad: { n: 'Nomad eSIM', c: 'esim' }, flexiroam: { n: 'FlexiRoam', c: 'esim' }, zetsim: { n: 'ZetSIM', c: 'esim' }, unlimit: { n: 'Unlimit Mobile', c: 'esim' }, simvito: { n: 'Simvito eSIM', c: 'esim' },
+  drimsim: { n: 'Drimsim', c: 'esim' }, nomad: { n: 'Nomad eSIM', c: 'esim' }, flexiroam: { n: 'FlexiRoam', c: 'esim' }, zetsim: { n: 'ZetSIM', c: 'esim' }, unlimit: { n: 'Unlimit Mobile', c: 'esim' }, simvito: { n: 'Simvito eSIM', c: 'esim' }, simbye: { n: 'Simbye', c: 'esim' }, usims: { n: 'USIMS', c: 'esim' },
   safetywing: { n: 'SafetyWing', c: 'insurance', tracked: false }, hellosafe: { n: 'HelloSafe', c: 'insurance' }, visahq: { n: 'VisaHQ', c: 'extra', tracked: false },
   airhelp: { n: 'AirHelp', c: 'claim' }, compensair: { n: 'Compensair', c: 'claim' }, lennuabi: { n: 'Lennuabi', c: 'claim' },
   radicalstorage: { n: 'Radical Storage', c: 'extra' }, sanatoriums: { n: 'Sanatoriums', c: 'extra' }
@@ -58,7 +58,7 @@ export function partnerKey(target: string | null | undefined): string {
   if (!t) return 'unknown';
   if (PARTNERS[t]) return t;
   if (t.startsWith('stay22:')) return t.includes('agoda') ? 'agoda' : t.includes('expedia') ? 'expedia' : t.includes('hotels') ? 'hotelscom' : 'booking';
-  if (t.startsWith('awin:')) return t.endsWith('128757') ? 'hellosafe' : t.endsWith('132065') ? 'simvito' : 'ferryhopper';
+  if (t.startsWith('awin:')) return t.endsWith('128757') ? 'hellosafe' : t.endsWith('132065') ? 'simvito' : t.endsWith('107814') ? 'simbye' : t.endsWith('121892') ? 'usims' : 'ferryhopper';
   if (t.startsWith('cj:')) return t.endsWith('17364407') ? 'agoda' : t.endsWith('17094338') ? 'carla' : 'daytrip';
   const host = t.replace(/^travelpayouts:/, '');
   const h = flat(host);

@@ -346,8 +346,11 @@ export const BookingHub: React.FC<{ code: string; trip: Trip; mustSee?: string[]
     { id: 'flexiroam', url: tpLinks.flexiroam() },
     { id: 'zetsim', url: tpLinks.zetsim() },
     { id: 'simvito', url: tpLinks.simvito() },
+    { id: 'simbye', url: tpLinks.simbye() },
     // Unlimit Mobile: yalnızca ABD, Kanada ve Birleşik Krallık hatları
     ...(['US', 'CA', 'GB'].includes(code) ? [{ id: 'unlimit' as const, url: tpLinks.unlimit() }] : []),
+    // USIMS: yalnızca ABD
+    ...(code === 'US' ? [{ id: 'usims' as const, url: tpLinks.usims() }] : []),
     { id: 'yesim', url: yesim ? `https://yesim.app/country/${yesim.slug}/` : tpLinks.yesim() },
     { id: 'gigsky', url: tpLinks.gigsky() },
     ...(inTR ? [] : [{ id: 'airalo', url: esim[0] ? `https://www.airalo.com/${esim[0][3].split('/')[0]}` : 'https://www.airalo.com/' }])

@@ -40,6 +40,8 @@ export type TpId =
   | 'zetsim'
   | 'unlimit'
   | 'simvito'
+  | 'simbye'
+  | 'usims'
   | 'carla'
   | 'yesim'
   | 'saily'
@@ -105,6 +107,8 @@ export const TP: Record<TpId, TpBrand> = {
   zetsim: { name: 'ZetSIM', domain: 'zetsim.com', rate: 'Daisycon' },
   unlimit: { name: 'Unlimit Mobile', domain: 'unlimitmobile.com', rate: 'Daisycon' },
   simvito: { name: 'Simvito eSIM', domain: 'simvito.app', rate: 'Awin' },
+  simbye: { name: 'Simbye', domain: 'simbye.com', rate: 'Awin' },
+  usims: { name: 'USIMS', domain: 'usims.com', rate: 'Awin' },
   carla: { name: 'Carla', domain: 'rentcarla.com', rate: '5% (CJ)' },
   yesim: { name: 'Yesim', domain: 'yesim.app', rate: '18%' },
   saily: { name: 'Saily', domain: 'saily.com', rate: '15%' },
@@ -297,6 +301,8 @@ export function tpIdFromUrl(url: string | undefined): TpId | undefined {
     if (mid === '129367') return 'ferryhopper';
     if (mid === '128757') return 'hellosafe';
     if (mid === '132065') return 'simvito';
+    if (mid === '107814') return 'simbye';
+    if (mid === '121892') return 'usims';
   }
   if (/(^|\.)(tkqlhce|anrdoezrs|dpbolvw|jdoqocy|kqzyfj)\.com$/.test(host) && url.includes('-17381224')) return 'daytrip';
   if (/(^|\.)(tkqlhce|anrdoezrs|dpbolvw|jdoqocy|kqzyfj)\.com$/.test(host) && url.includes('-17364407')) return 'agoda';
@@ -439,6 +445,8 @@ export const tpLinks = {
   zetsim: () => 'https://glp8.net/c/?si=23509&li=2007424&wi=442794&ws=vizamigo',
   unlimit: () => 'https://glp8.net/c/?si=23519&li=2000674&wi=442794&ws=vizamigo',
   simvito: () => 'https://www.awin1.com/cread.php?awinmid=132065&awinaffid=3138284&clickref=vizamigo',
+  simbye: () => 'https://www.awin1.com/cread.php?awinmid=107814&awinaffid=3138284&clickref=vizamigo',
+  usims: () => 'https://www.awin1.com/cread.php?awinmid=121892&awinaffid=3138284&clickref=vizamigo',
   // Carla (CJ 7466061) evergreen bağlantı; fenomen kodu sid ile (tagRef)
   carla: (sid = 'site') => `https://www.tkqlhce.com/click-101926414-17094338?sid=${encodeURIComponent(sid.slice(0, 64))}`,
   saily: () => `https://saily.com/`,
