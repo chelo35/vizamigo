@@ -344,6 +344,10 @@ export const BookingHub: React.FC<{ code: string; trip: Trip; mustSee?: string[]
   const esimPicks: PickItem[] = [
     { id: 'nomad', url: tpLinks.nomad() },
     { id: 'flexiroam', url: tpLinks.flexiroam() },
+    { id: 'zetsim', url: tpLinks.zetsim() },
+    { id: 'simvito', url: tpLinks.simvito() },
+    // Unlimit Mobile: yalnızca ABD, Kanada ve Birleşik Krallık hatları
+    ...(['US', 'CA', 'GB'].includes(code) ? [{ id: 'unlimit' as const, url: tpLinks.unlimit() }] : []),
     { id: 'yesim', url: yesim ? `https://yesim.app/country/${yesim.slug}/` : tpLinks.yesim() },
     { id: 'gigsky', url: tpLinks.gigsky() },
     ...(inTR ? [] : [{ id: 'airalo', url: esim[0] ? `https://www.airalo.com/${esim[0][3].split('/')[0]}` : 'https://www.airalo.com/' }])
@@ -353,6 +357,7 @@ export const BookingHub: React.FC<{ code: string; trip: Trip; mustSee?: string[]
   const s22c = s22Cars(cityEn, trip.d1, trip.d2, `cp_${code.toLowerCase()}_cars`);
   const carPicks: PickItem[] = [
     { id: 'discovercars', url: discovercarsLink() },
+    { id: 'carla', url: tpLinks.carla(`bk_${code.toLowerCase()}`) },
     { id: 'localrent', url: tpLinks.localrent() },
     { id: 'economybookings', url: tpLinks.economybookings() },
     { id: 'bookingcars', url: s22c.booking },

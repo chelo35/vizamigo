@@ -37,6 +37,10 @@ export type TpId =
   | 'airalo'
   | 'nomad'
   | 'flexiroam'
+  | 'zetsim'
+  | 'unlimit'
+  | 'simvito'
+  | 'carla'
   | 'yesim'
   | 'saily'
   | 'airhelp'
@@ -98,6 +102,10 @@ export const TP: Record<TpId, TpBrand> = {
   // Daisycon (yayıncı 442794): bağlantılar glp8.net üzerinden
   nomad: { name: 'Nomad eSIM', domain: 'nomadesim.com', rate: 'Daisycon' },
   flexiroam: { name: 'FlexiRoam', domain: 'flexiroam.com', rate: 'Daisycon' },
+  zetsim: { name: 'ZetSIM', domain: 'zetsim.com', rate: 'Daisycon' },
+  unlimit: { name: 'Unlimit Mobile', domain: 'unlimitmobile.com', rate: 'Daisycon' },
+  simvito: { name: 'Simvito eSIM', domain: 'simvito.app', rate: 'Awin' },
+  carla: { name: 'Carla', domain: 'rentcarla.com', rate: '5% (CJ)' },
   yesim: { name: 'Yesim', domain: 'yesim.app', rate: '18%' },
   saily: { name: 'Saily', domain: 'saily.com', rate: '15%' },
   airhelp: { name: 'AirHelp', domain: 'airhelp.com', rate: '15–16.6%' },
@@ -288,9 +296,11 @@ export function tpIdFromUrl(url: string | undefined): TpId | undefined {
     const mid = url.match(/awinmid=(\d+)/)?.[1];
     if (mid === '129367') return 'ferryhopper';
     if (mid === '128757') return 'hellosafe';
+    if (mid === '132065') return 'simvito';
   }
   if (/(^|\.)(tkqlhce|anrdoezrs|dpbolvw|jdoqocy|kqzyfj)\.com$/.test(host) && url.includes('-17381224')) return 'daytrip';
   if (/(^|\.)(tkqlhce|anrdoezrs|dpbolvw|jdoqocy|kqzyfj)\.com$/.test(host) && url.includes('-17364407')) return 'agoda';
+  if (/(^|\.)(tkqlhce|anrdoezrs|dpbolvw|jdoqocy|kqzyfj)\.com$/.test(host) && url.includes('-17094338')) return 'carla';
   if (host === 'stay22.com') {
     const prov = url.match(/\/allez\/([a-z]+)/)?.[1];
     return prov === 'hotelscom' ? 'hotelscom' : prov && prov in TP ? (prov as TpId) : 'booking';
@@ -426,6 +436,11 @@ export const tpLinks = {
   /** Daisycon deeplink'leri (komisyonlu) */
   nomad: () => 'https://glp8.net/c/?si=22086&li=1934064&wi=442794&ws=vizamigo',
   flexiroam: () => 'https://glp8.net/c/?si=22288&li=1952758&wi=442794&ws=vizamigo',
+  zetsim: () => 'https://glp8.net/c/?si=23509&li=2007424&wi=442794&ws=vizamigo',
+  unlimit: () => 'https://glp8.net/c/?si=23519&li=2000674&wi=442794&ws=vizamigo',
+  simvito: () => 'https://www.awin1.com/cread.php?awinmid=132065&awinaffid=3138284&clickref=vizamigo',
+  // Carla (CJ 7466061) evergreen bağlantı; fenomen kodu sid ile (tagRef)
+  carla: (sid = 'site') => `https://www.tkqlhce.com/click-101926414-17094338?sid=${encodeURIComponent(sid.slice(0, 64))}`,
   saily: () => `https://saily.com/`,
   airhelp: () => `https://www.airhelp.com/`,
   radicalStorage: () => `https://radicalstorage.com/`

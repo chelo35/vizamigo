@@ -36,14 +36,14 @@ export const PARTNERS: Record<string, P> = {
   gocity: { n: 'Go City', c: 'tour' }, wegotrip: { n: 'WeGoTrip', c: 'tour' }, kkday: { n: 'KKday', c: 'tour' }, feverup: { n: 'Fever', c: 'tour' }, raynatours: { n: 'Rayna Tours', c: 'tour' },
   kiwitaxi: { n: 'Kiwitaxi', c: 'transfer' }, welcomepickups: { n: 'Welcome Pickups', c: 'transfer' }, gettransfer: { n: 'GetTransfer', c: 'transfer' },
   daytrip: { n: 'Daytrip', c: 'transfer' }, intui: { n: 'intui.travel', c: 'transfer' }, avitovip: { n: 'AvitoVIP', c: 'transfer' },
-  discovercars: { n: 'DiscoverCars', c: 'car' }, localrent: { n: 'Localrent', c: 'car' }, economybookings: { n: 'EconomyBookings', c: 'car' },
+  discovercars: { n: 'DiscoverCars', c: 'car' }, carla: { n: 'Carla', c: 'car' }, localrent: { n: 'Localrent', c: 'car' }, economybookings: { n: 'EconomyBookings', c: 'car' },
   getrentacar: { n: 'GetRentacar', c: 'car' }, qeeq: { n: 'QEEQ', c: 'car' }, autoeurope: { n: 'AutoEurope', c: 'car' },
   bookingcars: { n: 'Booking.com Cars', c: 'car' }, expediacars: { n: 'Expedia Cars', c: 'car' }, woopdrive: { n: 'WoopDrive', c: 'car' },
   bikesbooking: { n: 'BikesBooking', c: 'bike' }, rentalmotorbike: { n: 'Rentalmotorbike', c: 'bike' },
   twelvego: { n: '12Go', c: 'train' }, omio: { n: 'Omio', c: 'train' }, italiarail: { n: 'Italiarail', c: 'train' },
   ferryhopper: { n: 'Ferryhopper', c: 'ferry' },
   airalo: { n: 'Airalo', c: 'esim' }, yesim: { n: 'Yesim', c: 'esim' }, saily: { n: 'Saily', c: 'esim' }, gigsky: { n: 'GigSky', c: 'esim' },
-  drimsim: { n: 'Drimsim', c: 'esim' }, nomad: { n: 'Nomad eSIM', c: 'esim' }, flexiroam: { n: 'FlexiRoam', c: 'esim' },
+  drimsim: { n: 'Drimsim', c: 'esim' }, nomad: { n: 'Nomad eSIM', c: 'esim' }, flexiroam: { n: 'FlexiRoam', c: 'esim' }, zetsim: { n: 'ZetSIM', c: 'esim' }, unlimit: { n: 'Unlimit Mobile', c: 'esim' }, simvito: { n: 'Simvito eSIM', c: 'esim' },
   safetywing: { n: 'SafetyWing', c: 'insurance', tracked: false }, hellosafe: { n: 'HelloSafe', c: 'insurance' }, visahq: { n: 'VisaHQ', c: 'extra', tracked: false },
   airhelp: { n: 'AirHelp', c: 'claim' }, compensair: { n: 'Compensair', c: 'claim' }, lennuabi: { n: 'Lennuabi', c: 'claim' },
   radicalstorage: { n: 'Radical Storage', c: 'extra' }, sanatoriums: { n: 'Sanatoriums', c: 'extra' }
@@ -58,8 +58,8 @@ export function partnerKey(target: string | null | undefined): string {
   if (!t) return 'unknown';
   if (PARTNERS[t]) return t;
   if (t.startsWith('stay22:')) return t.includes('agoda') ? 'agoda' : t.includes('expedia') ? 'expedia' : t.includes('hotels') ? 'hotelscom' : 'booking';
-  if (t.startsWith('awin:')) return t.endsWith('128757') ? 'hellosafe' : 'ferryhopper';
-  if (t.startsWith('cj:')) return t.endsWith('17364407') ? 'agoda' : 'daytrip';
+  if (t.startsWith('awin:')) return t.endsWith('128757') ? 'hellosafe' : t.endsWith('132065') ? 'simvito' : 'ferryhopper';
+  if (t.startsWith('cj:')) return t.endsWith('17364407') ? 'agoda' : t.endsWith('17094338') ? 'carla' : 'daytrip';
   const host = t.replace(/^travelpayouts:/, '');
   const h = flat(host);
   for (const k of KEYS) if (h.includes(k) || h.includes(flat(PARTNERS[k].n))) return k;
