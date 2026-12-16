@@ -129,3 +129,4 @@ Kilit açılınca (Travelpayouts "3 ay düzenli trafik" sonrası "Submit for rev
 - [ ] TourRadar cevabı → aynı şekilde.
 - [ ] İlk gerçek satışta: Daisycon, Stay22 (GYG dahil) ve Viator alan adlarının (alt kimlik, komisyon) doğru okunduğunu kontrol et.
 - Fenomen takip listesi (adaylar, gönderilenler, cevaplar): https://claude.ai/artifact/UzcWm6pBQ3sTQNtKaxVsdU ("people"). Yeni maillerde GÜNCEL şartlar kullanılır (düz %50, ayın 15'i, TL/IBAN, 1.000 TL alt sınır, sigorta+vize hariç) — eski şablondaki "ilk 3 ay %50, sonra %30–50" artık geçersiz.
+- 16 Ara 2026: Çelebi'nin doğrudan anlaştığı fenomenler eklendi — Speedy (ref speedy), Salvador (ref salvador). ref_partners'a eklendi (lang tr, e-posta henüz yok → panel girişi için e-posta girilmeli), takip listesinde "Anlaştık".
