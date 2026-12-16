@@ -181,7 +181,27 @@
       "destination": "/api/ortak?k=:k"
     },
     {
-      "source": "/((?!\\.well-known|api|llms\\.txt).*)",
+      "source": "/:lang(tr|en|de|es|ru|pt)/:alias(explore|kesfet|home|radar|weather|clocks|currency|rota|itinerary|compare|schengen|sayac|calculator|schengen-calculator|dijital-gocebe|nomadhub|tools|profil|cuzdan|wallet|emergency|audit|mevzuat|konsolosluk)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:lang(tr|en|de|es|ru|pt)/country/:code",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:lang(tr|en|de|es|ru|pt)/:code([A-Za-z]{2})",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:lang(tr|en|de|es|ru|pt)/:tours(turlar|tours|touren|tury|passeios)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:section(info|bilgi)/:id",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:seg((?!api$|ortak$|\\.well-known$)[^/.]+)",
       "destination": "/index.html"
     }
   ],

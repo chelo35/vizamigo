@@ -11,7 +11,7 @@ import { stayDays } from './country';
 import { trDat, trLoc } from '../utils/trSuffix';
 import type { SupportedLanguage } from '../i18n/types';
 import { getPassportItems, dateToDayIndex, dayIndexToDate, getTodayDayIndex } from '../utils/calculator';
-import { getStayDurationText, generateDirectAnswerSnippet, getCountryNaturalH1 } from '../utils/schemaGenerator';
+import { getStayDurationText, generateDirectAnswerSnippet, getCountryNaturalH1, getCountrySeoMeta } from '../utils/schemaGenerator';
 import { CountryCard } from './country';
 import { countryToRegion } from '../data/passportData';
 import { SeaMap, MapPoint } from './SeaMap';
@@ -91,7 +91,7 @@ export const CountryPage: React.FC<Props> = (props) => {
   if (!data || data.key !== key) {
     return (
       <div className="vz-page">
-        <CountryHero code={props.code} passport={props.passport} onBack={props.onBack} />
+        <CountryHero code={props.code} passport={props.passport} pairPassport={props.pinnedPassport} onBack={props.onBack} />
         <div className="vz-wrap vz-page-body">
           <div className="vz-summary" style={{ marginTop: -44 }}><div className="vz-skel" style={{ height: 124 }} /></div>
           <div className="vz-skel" style={{ height: 160 }} />
@@ -109,14 +109,15 @@ const HERO_HI = new Set(['TH']);
 const HERO_VIDEO: Record<string, string> = { TH: 'th-hero' };
 
 /** Ülke başlığı: fotoğraf, vize rozeti, bayrak, ad, başkent. Veri beklemeden çizilir. */
-const CountryHero: React.FC<{ code: string; passport: string; onBack: () => void }> = ({ code, passport, onBack }) => {
+const CountryHero: React.FC<{ code: string; passport: string; pairPassport?: string | null; onBack: () => void }> = ({ code, passport, pairPassport, onBack }) => {
   const { l, language } = useI18n();
   const name = getCountryName(code, language);
   const item = useMemo(() => getPassportItems(passport).find((x) => x.c === code) || null, [passport, code]);
   const visual = getCountryVisual(code, language);
   const geog = useMemo(() => getCountryGeography(code, language), [code, language]);
   const days = stayDays(item);
-  const h1Rest = getCountryNaturalH1(name, language as SupportedLanguage).replace(name, '').replace(/^[\s,]+|[\s,]+$/g, '');
+  // ikili pasaport sayfasında H1 pasaport adını taşır (ör. "Spanien für Schweizer: Einreise & Visum 2026")
+  const h1Rest = getCountryNaturalH1(name, language as SupportedLanguage, pairPassport && pairPassport !== code ? pairPassport : undefined).replace(name, '').replace(/^[\s,:]+|[\s,:]+$/g, '');
   // Kapak videosu: hareket azaltma / veri tasarrufu açık değilse, fotoğraf yüklendikten sonra gelir
   const [heroVideo, setHeroVideo] = useState('');
   useEffect(() => {
@@ -762,9 +763,9 @@ const CountryPageInner: React.FC<Props & { data: CountryBundle }> = ({ code, pas
   const passName = getCountryName(passport, language);
   const stayText = getStayDurationText(item?.v || 'v', item?.cat || 'visa', lang);
   const answer = generateDirectAnswerSnippet(name, passName, item?.cat || 'visa', stayText, !!item?.id, lang);
-  const h1Rest = getCountryNaturalH1(name, lang).replace(name, '').replace(/^[\s,]+|[\s,]+$/g, '');
   // ikili pasaport sayfası (/:dil/:ülke/:pasaport): yalnızca bu ikiliye özgü içerik; genel ülke rehberi düz ülke sayfasında
   const pair = !!pinnedPassport && pinnedPassport !== code;
+  const h1Rest = getCountryNaturalH1(name, lang, pair ? pinnedPassport! : undefined).replace(name, '').replace(/^[\s,:]+|[\s,:]+$/g, '');
   const faqFixed: { q: string; a: string }[] = [
     { q: l(`${passName} vatandaşları ${trDat(name)} vizesiz gidebilir mi?`, `Do ${passName} citizens need a visa for ${name}?`, `Brauchen Staatsbürger aus ${passName} ein Visum für ${name}?`, `¿Necesitan visado los ciudadanos de ${passName} para ${name}?`, `Нужна ли виза ${ruIn(name, 'acc')} гражданам ${ruOf(passName)}?`, `Cidadãos de ${passName} precisam de visto para ${name}?`), a: answer },
     { q: l(`${trLoc(name)} ne kadar kalabilirim?`, `How long can I stay in ${name}?`, `Wie lange darf ich in ${name} bleiben?`, `¿Cuánto tiempo puedo quedarme en ${name}?`, `Сколько можно находиться ${ruIn(name, 'loc')}?`, `Quanto tempo posso ficar em ${name}?`), a: days ? l(`${passName} pasaportuyla tek seferde ${stayText} kalabilirsin.`, `With ${enArticle(passName)} ${passName} passport you can stay ${stayText} per visit.`, `Mit diesem Pass bis zu ${stayText} pro Aufenthalt.`, `Con este pasaporte hasta ${stayText} por visita.`, `С этим паспортом до ${stayText} за визит.`, `Com este passaporte, até ${stayText} por visita.`) : stayText },
@@ -777,8 +778,8 @@ const CountryPageInner: React.FC<Props & { data: CountryBundle }> = ({ code, pas
   const faq: { q: string; a: string }[] = [
     // ikili sayfada genel sorular yok; vize/kalış cevabı zaten üstteki kısa cevapta (yapılandırılmış veri de aynı kuralı izler)
     ...(pair ? [] : faqFixed),
-    ...getExtraFaq(code, language, passport).map((f) => ({ q: f.q, a: f.h ? `${f.a} (${l('Kaynak', 'Source', 'Quelle', 'Fuente', 'Источник', 'Fonte')}: ${f.h})` : f.a })),
-    ...getPassportFaq(code, passport, language)
+    ...getExtraFaq(code, language, passport, pair).map((f) => ({ q: f.q, a: f.h ? `${f.a} (${l('Kaynak', 'Source', 'Quelle', 'Fuente', 'Источник', 'Fonte')}: ${f.h})` : f.a })),
+    ...getPassportFaq(code, passport, language, pair)
   ].filter((f) => f.a);
   const similar = useMemo(() => {
     const reg = countryToRegion[code];
@@ -805,22 +806,22 @@ const CountryPageInner: React.FC<Props & { data: CountryBundle }> = ({ code, pas
         {!pair && <ol>{itin.stops.map((st) => <li key={st.stopNumber}><b>{st.name}</b> ({st.durationBadge || st.recommendedDuration}){st.highlights?.length ? ` — ${st.highlights.join(', ')}` : ''}</li>)}</ol>}
         <p style={{ fontSize: 11 }}>vizamigo.com · {new Date().toLocaleDateString(language)}</p>
       </div>
-      <CountryHero code={code} passport={passport} onBack={onBack} />
+      <CountryHero code={code} passport={passport} pairPassport={pinnedPassport} onBack={onBack} />
 
       <div className="vz-wrap vz-page-body">
-        <div className="vz-summary" style={{ marginTop: -44 }}>
+        {!pair && <div className="vz-summary" style={{ marginTop: -44 }}>
           <div className="vz-cfacts">
             <Stat value={timeStr} label={l(`${geog.capital || name} saati`, `Time in ${geog.capital || name}`, `Uhrzeit ${geog.capital || name}`, `Hora en ${geog.capital || name}`, `Время: ${geog.capital || name}`, `Hora em ${geog.capital || name}`)} icon="clock" />
             <Stat value={w ? `${w.tempC}°` : '—'} label={wInfo ? `${wInfo[language] || wInfo.en} · ${l('hissedilen', 'feels', 'gefühlt', 'sensación', 'ощущ.', 'sensação')} ${w?.feelsLikeC}°` : l('Hava durumu', 'Weather', 'Wetter', 'Tiempo', 'Погода', 'Clima')} icon="sun" tone="sun" />
             <Stat value={fmtPair(GLOBAL_CURRENCIES[passport]?.symbol || homeCur, GLOBAL_CURRENCIES[code]?.symbol || destCur, rate, language)} label={`${homeCur} → ${destCur}`} icon="fx" />
             <Stat value={(isNew ? (insights.bestMonths || '').split(/[(;·]/)[0].trim() : insights.bestMonths) || '—'} label={l('En iyi aylar', 'Best months', 'Beste Monate', 'Mejores meses', 'Лучшие месяцы', 'Melhores meses')} icon="cal" tone="ok" />
           </div>
-        </div>
+        </div>}
         <section className="vz-tldr" aria-label={l('Kısa cevap', 'Quick answer', 'Kurzantwort', 'Respuesta rápida', 'Коротко', 'Resposta rápida')}>
           <span className={`vz-ic tone-${passport === code ? 'ok' : visaTone(item)}`}><Icon name={passport !== code && visaTone(item) === 'warn' ? 'doc' : 'check'} size={22} /></span>
           <div className="vz-stack" style={{ gap: 6 }}>
             <b>{l(`${getCountryName(passport, language)} pasaportuyla ${name}`, `${name} with ${enArticle(getCountryName(passport, language))} ${getCountryName(passport, language)} passport`, `${name} mit Pass: ${getCountryName(passport, language)}`, `${name} con pasaporte de ${getCountryName(passport, language)}`, `${name}: паспорт ${getCountryName(passport, language)}`, `${name} com passaporte de ${getCountryName(passport, language)}`)}</b>
-            <p>{passport === code ? l('Bu senin kendi ülken: vize gerekmez, kimlik kartın ya da pasaportunla girersin.', 'This is your own country: no visa needed, you enter with your ID card or passport.', 'Das ist dein eigenes Land: kein Visum nötig, Einreise mit Ausweis oder Pass.', 'Es tu propio país: no necesitas visado, entras con tu documento de identidad o pasaporte.', 'Это ваша страна: виза не нужна, въезд по удостоверению личности или паспорту.', 'É o seu próprio país: você não precisa de visto e entra com seu documento de identidade ou passaporte.') : pair ? answer.replace(/\s+[^.;]+;[^.;]*\.\s*$/, '') : answer}</p>
+            <p>{passport === code ? l('Bu senin kendi ülken: vize gerekmez, kimlik kartın ya da pasaportunla girersin.', 'This is your own country: no visa needed, you enter with your ID card or passport.', 'Das ist dein eigenes Land: kein Visum nötig, Einreise mit Ausweis oder Pass.', 'Es tu propio país: no necesitas visado, entras con tu documento de identidad o pasaporte.', 'Это ваша страна: виза не нужна, въезд по удостоверению личности или паспорту.', 'É o seu próprio país: você não precisa de visto e entra com seu documento de identidade ou passaporte.') : pair ? getCountrySeoMeta(code, language, passport, true).description : answer}</p>
             {passport !== code && (() => {
               const kg = keyGuidesForCountry(code, language, passport, item?.cat).slice(0, 3);
               return (
@@ -830,8 +831,9 @@ const CountryPageInner: React.FC<Props & { data: CountryBundle }> = ({ code, pas
                 </span>
               );
             })()}
-            {passport !== code && <span className="vz-muted" style={{ fontSize: 12.5 }}>{l('Vizamigo editörlüğü tarafından kontrol edildi', 'Checked by the Vizamigo editorial team', 'Geprüft von der Vizamigo-Redaktion', 'Revisado por el equipo editorial de Vizamigo', 'Проверено редакцией Vizamigo', 'Revisado pela equipe editorial da Vizamigo')} · <a href={`/${language}/info/standards`}>{l('Bilgileri nasıl doğruluyoruz', 'How we verify', 'So prüfen wir', 'Cómo verificamos', 'Как мы проверяем', 'Como verificamos')}</a> · <a href={`/${language}/info/mission`}>{l('Hakkımızda', 'About us', 'Über uns', 'Sobre nosotros', 'О нас', 'Quem somos')}</a></span>}
-            {passport !== code && (detail?.d ? (
+            {passport !== code && !pair && <span className="vz-muted" style={{ fontSize: 12.5 }}>{l('Vizamigo editörlüğü tarafından kontrol edildi', 'Checked by the Vizamigo editorial team', 'Geprüft von der Vizamigo-Redaktion', 'Revisado por el equipo editorial de Vizamigo', 'Проверено редакцией Vizamigo', 'Revisado pela equipe editorial da Vizamigo')} · <a href={`/${language}/info/standards`}>{l('Bilgileri nasıl doğruluyoruz', 'How we verify', 'So prüfen wir', 'Cómo verificamos', 'Как мы проверяем', 'Como verificamos')}</a> · <a href={`/${language}/info/mission`}>{l('Hakkımızda', 'About us', 'Über uns', 'Sobre nosotros', 'О нас', 'Quem somos')}</a></span>}
+            {pair && <span className="vz-muted" style={{ fontSize: 12.5 }}>{l(`${getCountryName(passport, language)} pasaportu için kontrol edildi`, `Checked for ${getCountryName(passport, language)} passport holders`, `Geprüft für Reisende mit Pass aus ${getCountryName(passport, language)}`, `Revisado para pasaportes de ${getCountryName(passport, language)}`, `Проверено для паспорта: ${getCountryName(passport, language)}`, `Revisado para passaporte de ${getCountryName(passport, language)}`)}{detail?.d ? ` (${checkedLabel(detail.d, language)})` : ''} · <a href={`/${language}/info/standards`}>{l('Yöntem', 'Method', 'Methode', 'Método', 'Метод', 'Método')}</a></span>}
+            {passport !== code && !pair && (detail?.d ? (
               <span className="vz-muted" style={{ fontSize: 12.5 }}>{l('Son kontrol', 'Last checked', 'Zuletzt geprüft', 'Última revisión', 'Проверено', 'Última revisão')}: {checkedLabel(detail.d, language)}{detail.h ? ` · ${sourceHost(detail.h, language)}` : ''}</span>
             ) : (
               <span className="vz-muted" style={{ fontSize: 12.5 }}>{l('Veri: Passport Index (Mart 2026) ve resmî kaynak kontrolleri (Kasım 2026). Vizamigo resmî bir kurum değildir; seyahatten önce resmî kaynaktan teyit et.', 'Data: Passport Index (March 2026) plus official-source checks (November 2026). Vizamigo is not a government site; confirm with the official source before travel.', 'Daten: Passport Index (März 2026) und Prüfung amtlicher Quellen (November 2026). Vor der Reise offiziell bestätigen.', 'Datos: Passport Index (marzo 2026) y revisión de fuentes oficiales (noviembre 2026). Confírmalo antes de viajar.', 'Данные: Passport Index (март 2026) и проверка официальных источников (ноябрь 2026). Уточните перед поездкой.', 'Dados: Passport Index (março de 2026) e revisão de fontes oficiais (novembro de 2026). Confirme antes de viajar.')}</span>
@@ -846,7 +848,7 @@ const CountryPageInner: React.FC<Props & { data: CountryBundle }> = ({ code, pas
           return (
             <section className="vz-home-sec vz-pbrief" aria-labelledby="vz-pbrief-h">
               <h2 id="vz-pbrief-h" className="vz-pbrief-h">{br.title}</h2>
-              <p className="vz-muted vz-pbrief-i">{br.intro}</p>
+              {!pair && <p className="vz-muted vz-pbrief-i">{br.intro}</p>}
               <dl className="vz-pbrief-dl">
                 {br.rows.map((r) => (
                   <div key={r.k}>
@@ -855,7 +857,7 @@ const CountryPageInner: React.FC<Props & { data: CountryBundle }> = ({ code, pas
                   </div>
                 ))}
               </dl>
-              {br.compare.length > 1 && (
+              {!pair && br.compare.length > 1 && (
                 <>
                   <h3 className="vz-pbrief-h3">{br.compareTitle}</h3>
                   <ul className="vz-pbrief-cmp">
@@ -971,7 +973,7 @@ const CountryPageInner: React.FC<Props & { data: CountryBundle }> = ({ code, pas
             ))}
           </div>
         </section>
-        {similar.length > 0 && (
+        {!pair && similar.length > 0 && (
           <section className="vz-home-sec">
             <SecHead eyebrow={l('İlham', 'Inspiration', 'Inspiration', 'Inspiración', 'Идеи', 'Inspiração')} title={l('Bunları da sevebilirsin', 'You might also like', 'Das könnte dir auch gefallen', 'También te puede gustar', 'Вам может понравиться', 'Você também pode gostar')} />
             <div className="vz-cgrid">

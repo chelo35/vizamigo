@@ -11,6 +11,7 @@
  * Hata olursa derlemeyi bozmaz: uyarı yazar ve çıkar.
  */
 import { isNoindexPath } from '../src/utils/indexPolicy';
+import { seoTitle, seoDesc, SEO_PROTECTED } from '../src/utils/seoText';
 import { getInfoPage } from '../src/data/infoPages';
 import fs from 'fs';
 import path from 'path';
@@ -184,6 +185,8 @@ async function main() {
   type Opts = { lang: string; canonical: string; alts: { hreflang: string; href: string }[]; title: string; desc?: string; body?: string; nav?: string; noindex?: boolean; head?: string; hero?: string; ogImage?: string; ogAlt?: string };
   const build = ({ lang, canonical, alts, title, desc = '', body = '', nav = '', noindex, head = '', hero = '', ogImage, ogAlt }: Opts) => {
     let html = tpl;
+    // hreflang yalnızca dizine açık sayfalar arasında: noindex sayfa hreflang vermez, açık sayfa noindex bir dile işaret etmez
+    alts = noindex || isNoindexPath(canonical) ? [] : alts.filter((a) => !isNoindexPath(a.href));
     // Dil değiştirici: tarayıcıların takip edebileceği gerçek <a href> bağlantıları (dizin dışı sayfalara asla bağlanmaz)
     const langLinks = alts
       .filter((a) => a.hreflang !== 'x-default' && a.hreflang !== lang && !isNoindexPath(a.href))
@@ -439,7 +442,7 @@ async function main() {
       const ppNav = ppList.length || passPage
         ? `<h2>${esc(PP_TITLE[lang])}</h2><p>${passPage ? `<a href="${buildLocalizedPath(lang as never, 'explore', code)}">${esc(getCountryName(code, lang))}: ${esc(getCountryName(LANG_PASS[lang as 'en'], lang))}</a> · ` : ''}${ppList.map((p) => `<a href="${buildPassportPath(lang as never, code, p)}">${esc(getCountryName(p, lang))}</a>`).join(' · ')}</p>`
         : '';
-      const meta = getCountrySeoMeta(code, lang as never, pass);
+      const meta = getCountrySeoMeta(code, lang as never, pass, passPage);
       const name = getCountryName(code, lang);
       // Değerli rehberlere doğal iç bağlantı (EES, UK ETA, Schengen evrakları, vize ücretleri, sigorta)
       const kCat = code === pass ? 'own' : getPassportItems(pass).find((x) => x.c === code)?.cat;
@@ -451,7 +454,7 @@ async function main() {
       const region = getRegionName(reg, lang);
       const cap = (GEO_DATA as Record<string, { capital?: string }>)[code]?.capital;
       const near = allCodes.filter((c) => c !== code && reg && countryToRegion[c] === reg).slice(0, 12);
-      const ld = generateCountryJsonLd({ countryCode: code, language: lang as never, currentPassport: pass });
+      const ld = generateCountryJsonLd({ countryCode: code, language: lang as never, currentPassport: pass, pairPage: passPage });
       // görünür SSS: yapılandırılmış verideki soru-cevaplar sayfada da yazılı olsun (Google kuralı;
       // JavaScript çalıştırmayan yapay zekâ tarayıcıları da bu metni okur)
       const faqNode = ((ld as { '@graph'?: Array<Record<string, unknown>> })['@graph'] || [ld as Record<string, unknown>]).find((x) => x['@type'] === 'FAQPage') as
@@ -477,12 +480,17 @@ async function main() {
           ru: ['Проверено редакцией Vizamigo', 'Последняя проверка', 'Источник', 'Passport Index и проверка официальных источников', 'Как мы проверяем информацию', 'О Vizamigo']
         } as Record<string, string[]>;
         const w = T[lang] || T.en;
+        if (passPage) {
+          const P = getCountryName(pass, lang);
+          const PT: Record<string, string> = { tr: `${P} pasaportu için kontrol edildi`, en: `Checked for ${P} passport holders`, de: `Geprüft für Reisende mit Pass aus ${P}`, es: `Revisado para pasaportes de ${P}`, pt: `Revisado para passaportes de ${P}`, ru: `Проверено для паспорта: ${P}` };
+          return `<p class="vzs-trust">${esc(PT[lang] || PT.en)} (${esc(when)}) · <a href="/${lang}/info/standards">${esc(w[4])}</a></p>`;
+        }
         return `<p class="vzs-trust">${esc(w[0])} · ${esc(w[1])}: ${esc(when)} · ${esc(w[2])}: ${esc(src || w[3])} · <a href="/${lang}/info/standards">${esc(w[4])}</a> · <a href="/${lang}/info/mission">${esc(w[5])}</a></p>`;
       })();
       // pasaporta özel özet: her pasaport–ülke sayfasını gerçekten farklı kılan bilgiler
       const br = getPassportBrief(code, pass, lang, passPage);
       const briefHtml = br
-        ? `<section class="vzs-brief"><h2>${esc(br.title)}</h2><p>${esc(br.intro)}</p><dl>${br.rows.map((r) => `<dt>${esc(r.k)}</dt><dd>${esc(r.v)}${r.href ? ` · <a href="${esc(r.href)}" rel="noopener">${esc(r.linkText || r.href)}</a>` : ''}</dd>`).join('')}</dl>${br.compare.length > 1 ? `<h3>${esc(br.compareTitle)}</h3><ul>${br.compare.map((c) => `<li>${c.current ? `<b>${esc(c.name)}</b>` : `<a href="${c.pass === LANG_PASS[lang as 'en'] ? buildLocalizedPath(lang as never, 'explore', code) : buildPassportPath(lang as never, code, c.pass)}">${esc(c.name)}</a>`}: ${esc(c.label)}</li>`).join('')}</ul>` : ''}</section>`
+        ? `<section class="vzs-brief"><h2>${esc(br.title)}</h2>${passPage ? '' : `<p>${esc(br.intro)}</p>`}<dl>${br.rows.map((r) => `<dt>${esc(r.k)}</dt><dd>${esc(r.v)}${r.href ? ` · <a href="${esc(r.href)}" rel="noopener">${esc(r.linkText || r.href)}</a>` : ''}</dd>`).join('')}</dl>${!passPage && br.compare.length > 1 ? `<h3>${esc(br.compareTitle)}</h3><ul>${br.compare.map((c) => `<li>${c.current ? `<b>${esc(c.name)}</b>` : `<a href="${c.pass === LANG_PASS[lang as 'en'] ? buildLocalizedPath(lang as never, 'explore', code) : buildPassportPath(lang as never, code, c.pass)}">${esc(c.name)}</a>`}: ${esc(c.label)}</li>`).join('')}</ul>` : ''}</section>`
         : '';
       write(path.join(relPath, 'index.html'), withCountryData(code, lang, build({
         lang,
@@ -510,7 +518,7 @@ async function main() {
         })(),
         // ikili pasaport sayfası: genel ülke/turizm rehberi yok (düz ülke sayfasında); yalnızca bu ikiliye özgü özet + SSS + genel rehbere tek bağlantı
         nav: navBlock(lang, passPage
-          ? `${lead(meta.description)}${trustHtml}${briefHtml}${faqHtml}<p><a href="${buildLocalizedPath(lang as never, 'explore', code)}">${esc(GEN_GUIDE[lang] || GEN_GUIDE.en)}: ${esc(name)}</a></p>${guideNav}${ppNav}<p>${homeLink(lang)} · ${tabLinks(lang)}</p>`
+          ? `${lead(meta.description)}${trustHtml}${briefHtml}${faqHtml}<p><a href="${buildLocalizedPath(lang as never, 'explore', code)}">${esc(GEN_GUIDE[lang] || GEN_GUIDE.en)}: ${esc(name)}</a></p>${ppNav}<p>${homeLink(lang)} · ${tabLinks(lang)}</p>`
           : `${lead(meta.description)}${trustHtml}${briefHtml}${factsHtml(code, lang)}${festHtml(code, lang)}${wtgHtml(code, lang)}${faqHtml}${guideNav}${ppNav}<p>${homeLink(lang)} · ${tabLinks(lang)}</p>${near.length ? `<h2>${esc(UI[lang].region)}</h2><p>${countryLinks(lang, near)}</p>` : ''}`)
       })));
       n++;
@@ -597,8 +605,9 @@ async function main() {
         lang,
         canonical: url,
         alts: [...gl.map((c) => ({ hreflang: c, href: `${BASE_URL}/${c}/info/${id}` })), { hreflang: 'x-default', href: `${BASE_URL}/${gl.includes('en') ? 'en' : gl[0]}/info/${id}` }],
-        title: `${g.title} | Vizamigo`,
-        desc: g.metaDesc,
+        // başlık ≤ 60, açıklama ≤ 155 (iyi çalışan rehberler hariç)
+        title: SEO_PROTECTED.has(`${lang}/info/${id}`) ? `${g.title} | Vizamigo` : seoTitle(g.title),
+        desc: SEO_PROTECTED.has(`${lang}/info/${id}`) ? g.metaDesc : seoDesc(g.metaDesc),
         head: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n    ${PRE.info}`,
         body: eyebrow(lang, ['Vizamigo']) + h1(g.title) + lead(g.answer),
         nav: navBlock(lang, `${check}${list}${wtgList}${secs}${faq}${src}<p>${others}</p><p>${homeLink(lang)} · ${tabLinks(lang)}</p>`)
@@ -643,7 +652,7 @@ async function main() {
         lang,
         canonical: `${BASE_URL}/${lang}/info/${id}`,
         alts: [...LANGS.map((c) => ({ hreflang: c, href: `${BASE_URL}/${c}/info/${id}` })), { hreflang: 'x-default', href: `${BASE_URL}/en/info/${id}` }],
-        title: ip ? (`${ip.title}: ${ip.sub} | Vizamigo`.length <= 65 ? `${ip.title}: ${ip.sub} | Vizamigo` : `${ip.title} | Vizamigo`) : `${t} | Vizamigo`,
+        title: ip ? (`${ip.title}: ${ip.sub} | Vizamigo`.length <= 60 ? `${ip.title}: ${ip.sub} | Vizamigo` : seoTitle(ip.title)) : seoTitle(t),
         desc: ip ? (() => { const d = `${ip.sub}. ${ip.blocks.map((b) => b.p || (b.li || []).join(' ')).join(' ')}`; return d.length > 155 ? d.slice(0, d.lastIndexOf(' ', 152)) + '…' : d; })() : undefined,
         head: PRE.info,
         body: ip

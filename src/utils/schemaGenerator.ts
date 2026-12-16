@@ -22,6 +22,8 @@ export interface SchemaGeneratorOptions {
   countryCode: string;
   language: SupportedLanguage;
   currentPassport?: string;
+  /** ikili pasaport sayfası (/:dil/:ülke/:pasaport) */
+  pairPage?: boolean;
 }
 
 /**
@@ -250,13 +252,16 @@ export interface CountrySectionHeadings {
 export function getCountrySeoMeta(
   countryCode: string,
   language: SupportedLanguage,
-  currentPassport: string = 'TR'
+  currentPassport: string = 'TR',
+  pairPage = false
 ): CountrySeoMeta {
   const code = countryCode.toUpperCase();
   const countryName = getCountryName(code, language);
   const passportName = getCountryName(currentPassport, language);
   const voiceQuestion = getMobileVoiceQuestion(countryName, passportName, language, currentPassport);
-  const h1 = getCountryNaturalH1(countryName, language);
+  // ikili pasaport sayfası (/:dil/:ülke/:pasaport): H1 ve başlık pasaport adını taşır (düz ülke sayfasından ayrışsın)
+  const isPair = pairPage && code !== currentPassport;
+  const h1 = getCountryNaturalH1(countryName, language, isPair ? currentPassport : undefined);
 
   const passportItems = getPassportItems(currentPassport);
   const item = passportItems.find(i => i.c === code) || { c: code, v: 'v', cat: 'visa' as const, id: false };
@@ -270,7 +275,13 @@ export function getCountrySeoMeta(
     language
   );
 
-  const ans = getSerpAnswer(code, countryName, passportName, currentPassport, item.cat, item.v, language);
+  PAIR_MUST = isPair ? [passportName, DE_DEMONYM[currentPassport], EN_DEMONYM[currentPassport], ruOf(passportName)].filter(Boolean) : null;
+  let ans: { title: string; description: string };
+  try {
+    ans = getSerpAnswer(code, countryName, passportName, currentPassport, item.cat, item.v, language);
+  } finally {
+    PAIR_MUST = null;
+  }
   return {
     title: ans.title,
     description: ans.description || directAnswer,
@@ -377,7 +388,14 @@ export function getCountrySectionHeadings(
 }
 
 /** Google sonuçlarında kesilmesin: başlık ≤ 60, açıklama ≤ 158 karakter; sığan ilk seçenek kullanılır. */
-const fitT = (opts: string[]): string => opts.find((t) => t.length <= 60) || opts[opts.length - 1];
+/** İkili pasaport sayfasında (ör. /de/spanien/schweiz) başlık pasaport adını taşımak zorunda; getSerpAnswer çağrısı süresince dolu. */
+let PAIR_MUST: string[] | null = null;
+const pickTitle = (opts: string[], max: number): string => {
+  const pool = PAIR_MUST ? opts.filter((t) => PAIR_MUST!.some((m) => m && t.includes(m))) : opts;
+  if (PAIR_MUST && pool.length) return pool.find((t) => t.length <= max) || pool.reduce((a, b) => (b.length < a.length ? b : a));
+  return opts.find((t) => t.length <= max) || opts[opts.length - 1];
+};
+const fitT = (opts: string[]): string => pickTitle(opts, 60);
 const fitD = (main: string, tails: string[]): string => {
   for (const t of tails) if (main.length + 1 + t.length <= 158) return `${main} ${t}`;
   return main.length <= 158 ? main : `${main.slice(0, main.lastIndexOf(' ', 155))}…`;
@@ -468,7 +486,9 @@ function getSerpAnswer(
         : `con pasaporte de ${P} hay que solicitar la visa en el consulado antes del viaje`;
       return {
         title: fitT([`Requisitos para viajar a ${C} 2026: ${short} con pasaporte de ${P}`, `Requisitos para viajar a ${C} 2026: ${short}`, `¿Necesito visa para ${C}? ${short.charAt(0).toUpperCase() + short.slice(1)} (2026)`, `Viajar a ${C} 2026: ${short} con pasaporte de ${P}`, `Viajar a ${C} 2026: ${short}`, `${C} 2026: ${short}`]),
-        description: fitD(`${CC}: ${long}.`, ['Fuente oficial, nivel de seguridad, teléfonos de emergencia, itinerario, vuelos y hoteles baratos.', 'Fuente oficial, emergencias, ruta y precios.', 'Fuente oficial y precios.'])
+        description: PAIR_MUST
+          ? fitD(`Ciudadanos de ${P} que viajan a ${CC}: ${long}.`, ['Contacto consular de emergencia, distancia y vuelos.', 'Contacto consular de emergencia.'])
+          : fitD(`${CC}: ${long}.`, ['Fuente oficial, nivel de seguridad, teléfonos de emergencia, itinerario, vuelos y hoteles baratos.', 'Fuente oficial, emergencias, ruta y precios.', 'Fuente oficial y precios.'])
       };
     }
     case 'pt': {
@@ -516,12 +536,15 @@ function getSerpAnswer(
             pl && `${pl} & ${C} Visa Requirements 2026: ${short}`,
             pl && `${C} Visa Requirements 2026 (${pl}): ${short}`,
             `${C} Visa Requirements 2026: ${short} for ${dem}`,
+            PAIR_MUST ? `${C} Visa for ${dem} 2026: ${short}` : '',
+            PAIR_MUST ? `${C} Visa for ${dem} (2026)` : '',
             `${C} Visa Requirements 2026: ${short}`,
             `${C} Visa 2026: ${short}`
           ].filter(Boolean) as string[];
-          return opts.find((t) => t.length <= 64) || opts[opts.length - 1];
+          return pickTitle(opts, 64);
         })(),
         description: (() => {
+          if (PAIR_MUST) return fitD(`${C} for ${dem}: ${long}.`, ['Emergency consular contact, distance and flights from home.', 'Emergency consular contact.']);
           const pls = topPlaces(code, 3).filter((x) => x !== C);
           return fitD(`Visa requirements for ${C}${pls.length ? ` (${pls.join(', ')})` : cap && cap !== C ? ` (${cap})` : ''}: ${long}.`, ['Official sources, travel advisory, emergency numbers, flight and hotel deals.', 'Official sources, emergency numbers and prices.', 'Official sources.']);
         })()
@@ -578,8 +601,26 @@ export function getMobileVoiceQuestion(
  */
 export function getCountryNaturalH1(
   countryName: string,
-  language: SupportedLanguage
+  language: SupportedLanguage,
+  pairPassport?: string
 ): string {
+  if (pairPassport) {
+    const P = getCountryName(pairPassport, language);
+    switch (language) {
+      case 'tr':
+        return `${countryName}: ${P} Pasaportuyla Vize ve Giriş Kuralları 2026`;
+      case 'en':
+        return `${countryName} Visa Requirements for ${EN_DEMONYM[pairPassport] ? `${EN_DEMONYM[pairPassport]} Citizens` : `${P} Passport Holders`} (2026)`;
+      case 'de':
+        return `${countryName} für ${DE_DEMONYM[pairPassport] || `Reisende mit Pass aus ${P}`}: Einreise & Visum 2026`;
+      case 'es':
+        return `${countryName} para ciudadanos de ${P}: requisitos de entrada 2026`;
+      case 'pt':
+        return ptArticles(`${countryName} para quem tem passaporte de ${P}: regras de entrada 2026`);
+      case 'ru':
+        return `${countryName} для граждан ${ruOf(P)}: правила въезда 2026`;
+    }
+  }
   switch (language) {
     case 'tr':
       return `${countryName} Vize Rejimi, Kalış Süreleri ve Rota Rehberi`;

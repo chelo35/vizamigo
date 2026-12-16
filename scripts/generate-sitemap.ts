@@ -23,7 +23,7 @@ import {
   buildPassportPath,
   getHreflangAlternatesForRoute
 } from '../src/utils/seoRouter';
-import { isNoindexPath } from '../src/utils/indexPolicy';
+import { isNoindexPath, PILOT_INDEX, PILOT_LASTMOD } from '../src/utils/indexPolicy';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -139,7 +139,8 @@ export function generateSitemapXml(): string {
       (PASSPORT_PAGES[lang as 'en'] || []).forEach((p) => {
         if (p === code) return;
         const loc = `${BASE_URL}${buildPassportPath(lang as never, code, p)}`;
-        entries.push({ loc, alternates: [{ hreflang: lang, href: loc }] as never, lastmod: DATA_UPDATED, changefreq: 'weekly', priority: '0.7' });
+        const path = buildPassportPath(lang as never, code, p);
+        entries.push({ loc, alternates: [{ hreflang: lang, href: loc }] as never, lastmod: PILOT_INDEX.has(path) ? PILOT_LASTMOD : DATA_UPDATED, changefreq: 'weekly', priority: '0.7' });
       });
     });
   });
@@ -244,7 +245,6 @@ Disallow: /temp/
 Disallow: /tmp/
 Disallow: /cache/
 Disallow: /debug/
-Disallow: /_next/
 Disallow: /private/
 Disallow: /*?*query=
 Disallow: /*?*filter=
@@ -272,9 +272,15 @@ Disallow: /scripts/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
+Disallow: /ortak/
+Allow: /ortak/basvuru
 
 User-agent: Yandex
 Allow: /
+Disallow: /api/
+Disallow: /ortak/
+Allow: /ortak/basvuru
 
 # Dynamic Multilingual X-Linked Sitemap & Host Declarations
 Sitemap: ${BASE_URL}/sitemap.xml

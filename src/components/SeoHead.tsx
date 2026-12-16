@@ -101,7 +101,9 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     let metaDescription = '199 ülkenin güncel vize rejimleri, çifte pasaport mukayesesi, Schengen 90/180 gün kuralı hesaplayıcı, konsolosluk acil durum kriz masaları ve dijital göçebe rehberi.';
 
     if (countryCode) {
-      const seoMeta = getCountrySeoMeta(countryCode, language, currentPassport);
+      // ikili pasaport sayfası (/:dil/:ülke/:pasaport): başlık pasaport adını taşır (prerender ile aynı)
+      const segs = window.location.pathname.split('/').filter(Boolean);
+      const seoMeta = getCountrySeoMeta(countryCode, language, currentPassport, segs.length === 3 && segs[1] !== 'info');
       pageTitle = seoMeta.title;
       metaDescription = seoMeta.description;
     } else {
@@ -208,7 +210,8 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
       : passportPage && countryCode
       ? [{ hreflang: language, href: currentCanonicalUrl }]
       : getHreflangAlternatesForRoute(tab, countryCode);
-    hreflangAlternates.forEach((alt) => {
+    // hreflang yalnızca dizine açık sayfalar arasında (prerender ile aynı kural)
+    (isNoindexPath(window.location.pathname) ? [] : hreflangAlternates.filter((a) => !isNoindexPath(a.href))).forEach((alt) => {
       const linkEl = document.createElement('link');
       linkEl.setAttribute('rel', 'alternate');
       linkEl.setAttribute('hreflang', alt.hreflang);

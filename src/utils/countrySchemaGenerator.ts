@@ -30,7 +30,8 @@ import {
 export function generateCountryJsonLd({
   countryCode,
   language,
-  currentPassport = 'TR'
+  currentPassport = 'TR',
+  pairPage = false
 }: SchemaGeneratorOptions): object {
   const code = countryCode.toUpperCase();
   const countryName = getCountryName(code, language);
@@ -60,7 +61,7 @@ export function generateCountryJsonLd({
     item.id,
     language
   );
-  const passportFaq = getPassportFaq(code, currentPassport, language);
+  const passportFaq = getPassportFaq(code, currentPassport, language, pairPage);
   const voiceQuestion = getMobileVoiceQuestion(countryName, passportName, language, currentPassport);
 
   // Cross currency calculations (USD, EUR, TRY, GBP)
@@ -173,7 +174,7 @@ export function generateCountryJsonLd({
           // Şablon dolgu sorular (döviz, priz, internet, genel pasaport süresi) kaldırıldı: her sayfada aynı metin
           // Google'a "ölçekli üretilmiş içerik" sinyali veriyordu. Pasaporta özel sorular varsa genel soru da tekrar edilmez.
           ...(passportFaq.length ? [] : [{ '@type': 'Question', name: voiceQuestion, acceptedAnswer: { '@type': 'Answer', text: directAnswerText } }]),
-          ...getExtraFaq(code, language, currentPassport).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+          ...getExtraFaq(code, language, currentPassport, pairPage).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
           ...passportFaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
         ]
       },

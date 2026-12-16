@@ -163,7 +163,7 @@ export function getPassportBrief(code: string, pass: string, lang: string, withP
 }
 
 /** Pasaporta özel SSS: ters yön vize durumu ve yurt dışında acil durumda kendi dışişleri. */
-export function getPassportFaq(code: string, pass: string, lang: string): { q: string; a: string }[] {
+export function getPassportFaq(code: string, pass: string, lang: string, pairPage = false): { q: string; a: string }[] {
   if (!code || !pass || code === pass) return [];
   const C = getCountryName(code, lang);
   const P = getCountryName(pass, lang);
@@ -185,7 +185,8 @@ export function getPassportFaq(code: string, pass: string, lang: string): { q: s
     });
   }
   // İngilizce: turistik yer adıyla aranan sorular ("krakow visa requirements")
-  if (lang === 'en') {
+  // (ikili pasaport sayfasında yok: aynı şablon cümle düz ülke sayfasında zaten var)
+  if (lang === 'en' && !pairPage) {
     const it = getPassportItems(pass).find((x) => x.c === code);
     if (it) {
       const lab = getCategoryBadgeLabel(it as never, 'en');

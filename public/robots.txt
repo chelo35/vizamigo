@@ -41,7 +41,6 @@ Disallow: /temp/
 Disallow: /tmp/
 Disallow: /cache/
 Disallow: /debug/
-Disallow: /_next/
 Disallow: /private/
 Disallow: /*?*query=
 Disallow: /*?*filter=
@@ -69,9 +68,15 @@ Disallow: /scripts/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
+Disallow: /ortak/
+Allow: /ortak/basvuru
 
 User-agent: Yandex
 Allow: /
+Disallow: /api/
+Disallow: /ortak/
+Allow: /ortak/basvuru
 
 # Dynamic Multilingual X-Linked Sitemap & Host Declarations
 Sitemap: https://www.vizamigo.com/sitemap.xml

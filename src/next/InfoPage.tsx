@@ -1,3 +1,4 @@
+import { seoTitle, SEO_PROTECTED } from '../utils/seoText';
 import React, { Suspense, lazy, useEffect } from 'react';
 import { useI18n } from '../data/i18n';
 import { Chip, Chips, Page } from './ui';
@@ -28,7 +29,8 @@ export const InfoPage: React.FC<{ page: string; onPage: (p: string) => void; onB
   const title = isGuideId(page) ? getGuide(page, language).title : grp.items.find(([id]) => id === page)?.[1] || grp.label;
   useEffect(() => {
     try {
-      document.title = `${title} | Vizamigo`;
+      // rehberlerde prerender ile aynı kısa başlık (≤ 60)
+      document.title = isGuideId(page) && !SEO_PROTECTED.has(`${language}/info/${page}`) ? seoTitle(title) : `${title} | Vizamigo`;
     } catch {}
   }, [title]);
   return (
