@@ -181,7 +181,7 @@
       "destination": "/api/ortak?k=:k"
     },
     {
-      "source": "/:lang(tr|en|de|es|ru|pt)/:alias(explore|kesfet|home|radar|weather|clocks|currency|rota|itinerary|compare|schengen|sayac|calculator|schengen-calculator|dijital-gocebe|nomadhub|tools|profil|cuzdan|wallet|emergency|audit|mevzuat|konsolosluk)",
+      "source": "/:lang(tr|en|de|es|ru|pt)/:alias(explore|kesfet|home|radar|weather|clocks|currency|rota|itinerary|compare|schengen|sayac|calculator|schengen-calculator|dijital-gocebe|nomadhub|tools|profil|cuzdan|wallet|emergency|audit|mevzuat|konsolosluk|track|plan|nomad|profile|consular)",
       "destination": "/index.html"
     },
     {
