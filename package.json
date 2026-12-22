@@ -7,7 +7,7 @@
     "dev": "vite --port=3000 --host=0.0.0.0",
     "prebuild": "npm run sitemap:generate",
     "build": "vite build",
-    "postbuild": "tsx scripts/prerender-pages.ts",
+    "postbuild": "tsx scripts/prerender-pages.ts && node scripts/apply-seo-overrides.mjs",
     "sitemap:generate": "tsx scripts/generate-sitemap.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
