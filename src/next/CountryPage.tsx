@@ -48,6 +48,7 @@ export const NEW_LAYOUT = new Set(['TH', 'FR', 'ES', 'US', 'TR', 'IT', 'MX', 'GB
 export const READY_LATER = new Set(['UA', 'RU', 'BY', 'AF', 'SY', 'YE', 'LY', 'SD', 'SS', 'SO', 'IQ', 'IR', 'LB', 'IL', 'PS', 'MM', 'ML', 'BF', 'NE', 'TD', 'CF', 'HT', 'VE', 'KP']);
 import { buildPassportPath, buildLocalizedPath } from '../utils/seoRouter';
 import { appText } from '../data/appCatalogI18n';
+import { readSeoOverride } from '../utils/seoOverride';
 import { conciergeText } from '../data/conciergeI18n';
 
 interface Props {
@@ -146,7 +147,7 @@ const CountryHero: React.FC<{ code: string; passport: string; pairPassport?: str
             {passport === code ? <span className="vz-badge big tone-ok">{l('Kendi ülken', 'Your country', 'Dein Land', 'Tu país', 'Ваша страна', 'Seu país')}</span> : <VisaBadge item={item} big />}
           </span>
           <div className="vz-chero-title">
-            <h1><Flag code={code} size="lg" /><span className="vz-h1-main">{name}</span><span className="sr-only"> — {h1Rest}</span></h1>
+            <h1><Flag code={code} size="lg" /><span className="vz-h1-main">{readSeoOverride()?.h1 || name}</span>{!readSeoOverride()?.h1 && <span className="sr-only"> — {h1Rest}</span>}</h1>
             <p>{[geog.capital, geog.currencyName, geog.callingCode].filter(Boolean).join(' · ')}</p>
           </div>
           {visual.landmark && <span className="vz-chero-cap">{visual.landmark}</span>}
@@ -766,6 +767,7 @@ const CountryPageInner: React.FC<Props & { data: CountryBundle }> = ({ code, pas
   // ikili pasaport sayfası (/:dil/:ülke/:pasaport): yalnızca bu ikiliye özgü içerik; genel ülke rehberi düz ülke sayfasında
   const pair = !!pinnedPassport && pinnedPassport !== code;
   const h1Rest = getCountryNaturalH1(name, lang, pair ? pinnedPassport! : undefined).replace(name, '').replace(/^[\s,:]+|[\s,:]+$/g, '');
+  const published = readSeoOverride();
   const faqFixed: { q: string; a: string }[] = [
     { q: l(`${passName} vatandaşları ${trDat(name)} vizesiz gidebilir mi?`, `Do ${passName} citizens need a visa for ${name}?`, `Brauchen Staatsbürger aus ${passName} ein Visum für ${name}?`, `¿Necesitan visado los ciudadanos de ${passName} para ${name}?`, `Нужна ли виза ${ruIn(name, 'acc')} гражданам ${ruOf(passName)}?`, `Cidadãos de ${passName} precisam de visto para ${name}?`), a: answer },
     { q: l(`${trLoc(name)} ne kadar kalabilirim?`, `How long can I stay in ${name}?`, `Wie lange darf ich in ${name} bleiben?`, `¿Cuánto tiempo puedo quedarme en ${name}?`, `Сколько можно находиться ${ruIn(name, 'loc')}?`, `Quanto tempo posso ficar em ${name}?`), a: days ? l(`${passName} pasaportuyla tek seferde ${stayText} kalabilirsin.`, `With ${enArticle(passName)} ${passName} passport you can stay ${stayText} per visit.`, `Mit diesem Pass bis zu ${stayText} pro Aufenthalt.`, `Con este pasaporte hasta ${stayText} por visita.`, `С этим паспортом до ${stayText} за визит.`, `Com este passaporte, até ${stayText} por visita.`) : stayText },
@@ -779,7 +781,8 @@ const CountryPageInner: React.FC<Props & { data: CountryBundle }> = ({ code, pas
     // ikili sayfada genel sorular yok; vize/kalış cevabı zaten üstteki kısa cevapta (yapılandırılmış veri de aynı kuralı izler)
     ...(pair ? [] : faqFixed),
     ...getExtraFaq(code, language, passport, pair).map((f) => ({ q: f.q, a: f.h ? `${f.a} (${l('Kaynak', 'Source', 'Quelle', 'Fuente', 'Источник', 'Fonte')}: ${f.h})` : f.a })),
-    ...getPassportFaq(code, passport, language, pair)
+    ...getPassportFaq(code, passport, language, pair),
+    ...(published?.faqs || [])
   ].filter((f) => f.a);
   const similar = useMemo(() => {
     const reg = countryToRegion[code];

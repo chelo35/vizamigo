@@ -8,6 +8,7 @@ import { getOptimizedImageUrl } from '../../data/countryVisuals';
 import { GUIDE_LABELS, GUIDE_LINKS } from '../../data/guideLinks';
 import { LIVE, PACKAGES, tourCurrency, toursPath } from '../../data/tours';
 import { Icon } from '../Icon';
+import { readSeoOverride } from '../../utils/seoOverride';
 
 /**
  * Yeni ana sayfa bölümleri (Trip.com / Agoda düzeni):
@@ -61,7 +62,7 @@ export const HomeHero: React.FC<{ search: React.ReactNode; chips: { label: strin
       <div className="rd-wrap vz-hero2-in">
         <div className="vz-hero2-t">
           <span className="vz-hero2-eye">{l('Pasaport · Vize · Yolculuk', 'Passport · Visa · Travel', 'Pass · Visum · Reise', 'Pasaporte · Visado · Viaje', 'Паспорт · Виза · Поездка', 'Passaporte · Visto · Viagem')}</span>
-          <h1>{l('Nereye gidiyoruz?', 'Where are we going?', 'Wohin geht’s?', '¿A dónde vamos?', 'Куда едем?', 'Para onde vamos?')}</h1>
+          <h1>{readSeoOverride()?.h1 || l('Nereye gidiyoruz?', 'Where are we going?', 'Wohin geht’s?', '¿A dónde vamos?', 'Куда едем?', 'Para onde vamos?')}</h1>
           <p>{l('199 ülkenin vize kuralı, uçak, otel ve turlar tek aramada. Resmî kaynaklı, altı dilde, ücretsiz.', 'Visa rules for 199 countries plus flights, hotels and tours in one search. Official sources, six languages, free.', 'Visaregeln für 199 Länder plus Flüge, Hotels und Touren in einer Suche. Amtliche Quellen, sechs Sprachen, kostenlos.', 'Requisitos de visado de 199 países y vuelos, hoteles y tours en una sola búsqueda. Fuentes oficiales, seis idiomas, gratis.', 'Визовые правила 199 стран, билеты, отели и туры в одном поиске. Официальные источники, шесть языков, бесплатно.', 'Requisitos de visto de 199 países e voos, hotéis e tours em uma só busca. Fontes oficiais, seis idiomas, grátis.')}</p>
         </div>
         <div className="vz-hero2-chips">

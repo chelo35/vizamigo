@@ -19,6 +19,7 @@ import { getCountryName } from '../data/passportData';
 import { injectCountrySchema, getCountrySeoMeta } from '../utils/schemaGenerator';
 import { getTabSeo } from '../utils/tabSeo';
 import { BASE_URL } from '../utils/seoRouter';
+import { readSeoOverride } from '../utils/seoOverride';
 
 interface SeoHeadProps {
   language: SupportedLanguage;
@@ -172,6 +173,10 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
       pageTitle = tabSeo.title;
       metaDescription = tabSeo.desc;
     }
+
+    const published = readSeoOverride();
+    if (published?.title) pageTitle = published.title;
+    if (published?.description) metaDescription = published.description;
 
     document.title = pageTitle;
 

@@ -17,6 +17,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { useSeoRouter } from './utils/seoRouter';
 import { SeoHead } from './components/SeoHead';
+import { SeoFaq } from './components/SeoFaq';
 import { NotFoundView } from './components/NotFoundView';
 import { getCountryName } from './data/passportData';
 import { getPassportItems } from './utils/calculator';
@@ -356,6 +357,7 @@ function AppContent() {
             </Suspense>
           </ErrorBoundary>
         )}
+        {!route.is404 && !selectedCountryCode && <SeoFaq />}
       </main>
 
       {renderFooter && (
