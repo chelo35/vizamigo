@@ -1,0 +1,27 @@
+# SEO paneli yayınlarını main'e commit eder. Çalışma dalı redesign/deniz geride kalmasın diye main buraya birleştirilir.
+# Zorla gönderme yapılmaz; çakışma olursa iş hata verir ve dallar olduğu gibi kalır.
+name: main dalını redesign/deniz ile eşitle
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: sync-branches
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: redesign/deniz
+          fetch-depth: 0
+      - run: |
+          git config user.name "vizamigo-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git merge --no-edit origin/main
+          git push origin HEAD:redesign/deniz

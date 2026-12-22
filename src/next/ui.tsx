@@ -3,6 +3,7 @@ import { Icon, IconName } from './Icon';
 import { tpIdFromUrl, routeLink } from '../data/tpPartners';
 import { TileArt } from './TileArt';
 import { useI18n } from '../data/i18n';
+import { readSeoOverride } from '../utils/seoOverride';
 import { CountryItem, getCategoryBadgeLabel } from '../data/passportData';
 
 /* ------------------------------------------------------------------ */
@@ -221,7 +222,7 @@ export const Page: React.FC<{
           </button>
         )}
         <span className="vz-eyebrow">{eyebrow}</span>
-        <h1>{title}</h1>
+        <h1>{readSeoOverride()?.h1 || title}</h1>
         {sub && <p>{sub}</p>}
       </div>
     </section>
