@@ -285,7 +285,7 @@ export const GUIDE_META: Record<GuideId, { checked: string; icon: string; countr
       { label: 'Chinese Visa Application Service Center İstanbul: fees (1 Jul 2026)', url: 'https://www.visaforchina.cn/IST3_EN/upload/20250330/c1f33fb2305d4a40b268242b949340b1.pdf' },
       { label: 'İsveç Başkonsolosluğu: başvuru ücretleri', url: 'https://www.swedenabroad.se/tr/about-sweden-non-swedish-citizens/t%C3%BCrk%C3%A7e/%C4%B0sve%C3%A7e-gitmek/%C4%B0sve%C3%A7i-ziyaret-etmek/ba%C5%9Fvuru-%C3%BCcretleri/' },
       { label: 'Yunanistan Dışişleri: vizeler (Ankara)', url: 'https://www.mfa.gr/turkey/tr/visas.html?mission=ank' },
-      { label: 'Macaristan İstanbul Başkonsolosluğu: ücretler (2025)', url: 'https://isztambul.mfa.gov.hu/asset/view/194999/2025%20Konsolosluk%20ve%20vize%20%C3%BCcretleri%20TR_2025.02.01.pdf' }
+      { label: 'Macaristan İstanbul Başkonsolosluğu: konsolosluk ve vize bilgileri', url: 'https://istanbul.mfa.gov.hu/en' }
     ]
   },
   visa_appointments: {
@@ -298,7 +298,7 @@ export const GUIDE_META: Record<GuideId, { checked: string; icon: string; countr
       { label: 'iDATA: Almanya başvuru takip', url: 'https://idata.com.tr/de/tr/p/basvuru-takip-de' },
       { label: 'BLS International: İspanya başvuru durumu', url: 'https://turkey.blsspainglobal.com/Global/bls/VisaApplicationStatus' },
       { label: 'VFS Global: Belçika başvuru takibi', url: 'https://visa.vfsglobal.com/tur/en/bel/track-application' },
-      { label: 'U.S. visa appointments (ustraveldocs)', url: 'https://www.ustraveldocs.com/tr/en/nonimmigrant-visa' }
+      { label: 'U.S. Embassy Türkiye: nonimmigrant visas and appointments', url: 'https://tr.usembassy.gov/visas/nonimmigrant-visas/' }
     ]
   },
   id_card_travel: {
@@ -382,7 +382,7 @@ export const GUIDE_META: Record<GuideId, { checked: string; icon: string; countr
     icon: 'ship',
     countries: ['GR'],
     sources: [
-      { label: 'Greek Consulate General in Istanbul / authorised ferry agencies', url: 'https://www.mfa.gr/missionsabroad/en/turkey-en/' }
+      { label: 'Greek Ministry of Foreign Affairs: missions in Türkiye', url: 'https://www.mfa.gr/en/missions/turkiye/' }
     ]
   },
   // "Bu ay nereye gidilir?" (12 ay): ülke sayfalarıyla otomatik bağlanmaz (countries boş), aylar kendi aralarında bağlanır
