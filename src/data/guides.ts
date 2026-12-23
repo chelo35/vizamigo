@@ -298,7 +298,7 @@ export const GUIDE_META: Record<GuideId, { checked: string; icon: string; countr
       { label: 'iDATA: Almanya başvuru takip', url: 'https://idata.com.tr/de/tr/p/basvuru-takip-de' },
       { label: 'BLS International: İspanya başvuru durumu', url: 'https://turkey.blsspainglobal.com/Global/bls/VisaApplicationStatus' },
       { label: 'VFS Global: Belçika başvuru takibi', url: 'https://visa.vfsglobal.com/tur/en/bel/track-application' },
-      { label: 'U.S. Embassy Türkiye: nonimmigrant visas and appointments', url: 'https://tr.usembassy.gov/visas/nonimmigrant-visas/' }
+      { label: 'U.S. Department of State: visa appointment wait times', url: 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/wait-times.html' }
     ]
   },
   id_card_travel: {
