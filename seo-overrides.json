@@ -277,5 +277,132 @@
         "a": "Sim. Montar itinerários, ver roteiros prontos e consultar polos para nômades digitais é totalmente grátis no navegador."
       }
     ]
+  },
+  "/ru/plan/": {
+    "title": "Визы и расчет Шенгена 90/180 в маршруте | Vizamigo",
+    "description": "Добавляйте остановки в маршрут и проверяйте визовые требования, расстояния и правила Шенгена 90/180 для каждой страны в вашем списке.",
+    "faqs": [
+      {
+        "q": "Как планировщик проверяет визовые правила по маршруту?",
+        "a": "Добавьте остановки и меняйте их порядок: требования к въезду, сроки пребывания и транзит обновляются автоматически для каждой страны."
+      },
+      {
+        "q": "Учитывается ли правило Шенгена 90/180 для всех остановок?",
+        "a": "Да. Планировщик суммирует дни в Шенгенской зоне по всему маршруту, чтобы не превысить лимит 90 дней из 180."
+      },
+      {
+        "q": "Проверяются ли требования к транзиту?",
+        "a": "Да. Для каждого сегмента поездки отображаются возможные правила транзита перед перелётом в следующую страну."
+      },
+      {
+        "q": "Есть ли карта маршрута с расстояниями?",
+        "a": "Да. Все выбранные города и страны отображаются на карте с расчётом расстояния между остановками."
+      },
+      {
+        "q": "Планировщик маршрутов Vizamigo бесплатный?",
+        "a": "Да. Составление маршрутов, готовые поездки и обзор хабов для цифровых кочевников полностью бесплатны в браузере."
+      }
+    ]
+  },
+  "/en/nomad/": {
+    "title": "Travel Tools for Nomads: Packing & Plugs | Vizamigo",
+    "description": "Nomad travel tools including country document checklists, weather-aware packing lists, live currency converters, tipping calculators, and eSIM info.",
+    "faqs": [
+      {
+        "q": "What travel tools are included on Vizamigo Nomad?",
+        "a": "You get country document checklists, weather-aware packing lists, live currency conversion, tipping calculators, plug types, eSIM guides, and emergency numbers."
+      },
+      {
+        "q": "Does the packing list adapt to destination weather?",
+        "a": "Yes. Select your destination and season to generate a practical checklist tailored to the local climate."
+      },
+      {
+        "q": "Can I check electrical plug types and eSIM options?",
+        "a": "Yes. Each country lists standard socket types, voltage details, and digital eSIM readiness for travelers and remote workers."
+      },
+      {
+        "q": "Is there a guide for a lost passport abroad?",
+        "a": "Yes. You can quickly access step-by-step instructions and local emergency contacts in case your passport is lost or stolen."
+      },
+      {
+        "q": "Are these nomad travel tools free to use?",
+        "a": "Yes. Every calculator, checklist, and reference tool works free in your browser without creating an account."
+      }
+    ]
+  },
+  "/de/nomad/": {
+    "title": "Reise-Tools für Nomaden: Packliste & eSIM | Vizamigo",
+    "faqs": [
+      {
+        "q": "Welche Reise-Tools bietet Vizamigo für Nomaden?",
+        "a": "Du findest Dokumentenlisten je Land, wetterbasierte Packlisten, Live-Währungsrechner, Trinkgeldrechner, Steckertypen, eSIM-Infos und Notrufnummern."
+      },
+      {
+        "q": "Passt sich die Packliste an das Wetter am Zielort an?",
+        "a": "Ja. Wähle Ziel und Reisezeit, um eine praktische Checkliste passend zum lokalen Klima zu erhalten."
+      },
+      {
+        "q": "Kann ich Steckertypen und eSIM-Optionen prüfen?",
+        "a": "Ja. Für jedes Land werden Steckdosenstandards, Netzspannung und eSIM-Verfügbarkeit übersichtlich angezeigt."
+      },
+      {
+        "q": "Gibt es Hilfe bei Passverlust im Ausland?",
+        "a": "Ja. Ein kompakter Leitfaden erklärt die nächsten Schritte und zeigt wichtige lokale Notrufnummern."
+      },
+      {
+        "q": "Sind alle Reise-Tools kostenlos nutzbar?",
+        "a": "Ja. Alle Rechner und Checklisten funktionieren gratis direkt im Browser ohne Registrierung."
+      }
+    ]
+  },
+  "/es/nomad/": {
+    "title": "Herramientas para el nómada: viajes y eSIM | Vizamigo",
+    "faqs": [
+      {
+        "q": "¿Qué herramientas incluye la sección para nómadas de Vizamigo?",
+        "a": "Reúne listas de documentos por país, equipaje según el clima, conversor de divisas, calculadora de propinas, tipos de enchufe, eSIM y emergencias."
+      },
+      {
+        "q": "¿La lista de maleta se adapta al clima del destino?",
+        "a": "Sí. Solo elige tu destino y fechas para obtener una lista práctica adaptada a la temperatura prevista."
+      },
+      {
+        "q": "¿Puedo consultar tipos de enchufe y opciones de eSIM?",
+        "a": "Sí. Cada país muestra sus enchufes, voltaje y compatibilidad con eSIM para trabajar y viajar conectado."
+      },
+      {
+        "q": "¿Incluye una guía en caso de pérdida del pasaporte?",
+        "a": "Sí. Ofrece pasos claros y teléfonos de emergencia locales si pierdes o te roban el pasaporte en el extranjero."
+      },
+      {
+        "q": "¿Todas las herramientas son gratuitas?",
+        "a": "Sí. Los conversores, listas y guías funcionan gratis directamente en tu navegador sin necesidad de cuenta."
+      }
+    ]
+  },
+  "/pt/nomad/": {
+    "title": "Ferramentas para Nômades e Viajantes | Vizamigo",
+    "faqs": [
+      {
+        "q": "Quais ferramentas estão disponíveis para nômades no Vizamigo?",
+        "a": "Você encontra lista de documentos por país, mala conforme o clima, conversor de moedas, gorjetas, tomadas, eSIM e números de emergência."
+      },
+      {
+        "q": "A lista de mala considera o clima do destino?",
+        "a": "Sim. Basta escolher o país e a época da viagem para montar um checklist adequado às condições locais."
+      },
+      {
+        "q": "Posso verificar padrões de tomada e opções de eSIM?",
+        "a": "Sim. Cada destino informa o tipo de tomada, voltagem e disponibilidade de eSIM para viajantes e trabalhadores remotos."
+      },
+      {
+        "q": "Há um guia para passaporte perdido no exterior?",
+        "a": "Sim. A página reúne orientações práticas e contatos de emergência caso seu passaporte seja perdido ou roubado."
+      },
+      {
+        "q": "As ferramentas são gratuitas e sem cadastro?",
+        "a": "Sim. Todos os conversores, listas e guias funcionam gratuitamente direto no navegador."
+      }
+    ]
   }
 }
