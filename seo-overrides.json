@@ -1,1 +1,76 @@
-{}
+{
+  "/es/": {
+    "description": "Información de visados para 199 países, calculadora Schengen 90/180 y planificador de rutas. Fuentes oficiales en seis idiomas para tu viaje.",
+    "faqs": [
+      {
+        "q": "¿Cuántos países cubre Vizamigo?",
+        "a": "Vizamigo ofrece reglas de visado, límites de estancia y requisitos de entrada actualizados para 199 países en seis idiomas."
+      },
+      {
+        "q": "¿Cómo funciona la calculadora Schengen 90/180?",
+        "a": "Introduce las fechas de tus viajes pasados y previstos para comprobar al instante cuántos días te quedan dentro del espacio Schengen."
+      },
+      {
+        "q": "¿Puedo comparar dos pasaportes a la vez?",
+        "a": "Sí. El comparador de doble pasaporte muestra qué documento ofrece acceso sin visado o condiciones más favorables para cada destino."
+      },
+      {
+        "q": "¿De dónde proceden los datos de visado?",
+        "a": "Recopilamos y actualizamos los requisitos a partir de fuentes oficiales de embajadas, ministerios de exteriores y portales gubernamentales."
+      },
+      {
+        "q": "¿Vizamigo es gratuito y sin registro?",
+        "a": "Sí. Todas las guías de visados, la calculadora Schengen y el planificador de rutas son gratuitos y funcionan directamente en el navegador."
+      }
+    ]
+  },
+  "/pt/": {
+    "description": "Consulte regras de visto e preparação de viagem para 199 países. Inclui calculadora Schengen 90/180, planejador de roteiros e informações de consulados.",
+    "faqs": [
+      {
+        "q": "Quantos países o Vizamigo cobre?",
+        "a": "O Vizamigo reúne regras de visto, prazos de permanência e requisitos de entrada atualizados para 199 países em seis idiomas."
+      },
+      {
+        "q": "Como funciona a calculadora Schengen 90/180?",
+        "a": "Informe as datas das suas viagens anteriores e planejadas para ver na hora quantos dias ainda restam no espaço Schengen."
+      },
+      {
+        "q": "Posso comparar dois passaportes ao mesmo tempo?",
+        "a": "Sim. O comparador de passaportes mostra qual documento garante entrada sem visto ou condições melhores em cada destino."
+      },
+      {
+        "q": "De onde vêm as informações de visto?",
+        "a": "Os requisitos são compilados com base em fontes oficiais de embaixadas, ministérios das relações exteriores e portais governamentais."
+      },
+      {
+        "q": "O Vizamigo é gratuito e sem cadastro?",
+        "a": "Sim. Todos os guias de visto, a calculadora Schengen e o planejador de roteiros são gratuitos e funcionam direto no navegador."
+      }
+    ]
+  },
+  "/ru/": {
+    "faqs": [
+      {
+        "q": "Сколько стран охватывает Vizamigo?",
+        "a": "Vizamigo содержит актуальные визовые правила, сроки пребывания и требования к въезду для 199 стран на шести языках."
+      },
+      {
+        "q": "Как работает калькулятор Шенгена 90/180?",
+        "a": "Укажите даты прошлых и планируемых поездок, чтобы сразу узнать, сколько дней пребывания осталось в Шенгенской зоне."
+      },
+      {
+        "q": "Можно ли сравнить два паспорта одновременно?",
+        "a": "Да. Сравнение паспортов показывает, по какому документу удобнее въезжать без визы или с упрощёнными условиями в каждую страну."
+      },
+      {
+        "q": "Откуда берутся визовые данные?",
+        "a": "Информация собирается по официальным источникам посольств, министерств иностранных дел и государственных визовых порталов."
+      },
+      {
+        "q": "Vizamigo бесплатный и без регистрации?",
+        "a": "Да. Все визовые гиды, калькулятор Шенгена и планировщик маршрута доступны бесплатно прямо в браузере без регистрации."
+      }
+    ]
+  }
+}
