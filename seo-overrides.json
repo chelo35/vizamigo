@@ -148,5 +148,134 @@
         "a": "Ele soma os dias passados em cada país para facilitar o acompanhamento do limite comum de residência fiscal de 183 dias."
       }
     ]
+  },
+  "/ru/track/": {
+    "title": "Трекер дней Шенгена 90/180 и Великобритании | Vizamigo",
+    "faqs": [
+      {
+        "q": "Как работает правило Шенгена 90/180?",
+        "a": "В Шенгенской зоне можно находиться до 90 дней в любом скользящем 180-дневном периоде. Счётчик автоматически показывает остаток дней."
+      },
+      {
+        "q": "Поддерживается ли правило Великобритании 180/365?",
+        "a": "Да. Помимо Шенгена 90/180 можно отслеживать лимит Великобритании 180/365 и добавлять собственные правила пребывания."
+      },
+      {
+        "q": "Отправляются ли мои документы на сервер?",
+        "a": "Нет. Все бронирования, сроки действия паспорта и виз, бюджет и расчёты хранятся локально на вашем устройстве."
+      },
+      {
+        "q": "Есть ли напоминания об окончании визы и паспорта?",
+        "a": "Да. Кошелёк путешественника предупреждает об истечении сроков документов заранее перед новой поездкой."
+      },
+      {
+        "q": "Зачем нужен учёт 183 дней для налогов?",
+        "a": "Он суммирует дни, проведённые в каждой стране, чтобы легко контролировать распространённый порог налогового резидентства."
+      }
+    ]
+  },
+  "/en/plan/": {
+    "title": "Schengen 90/180 Day & Visa Route Planner | Vizamigo",
+    "description": "Plan multi-country trips with automated visa rules, Schengen 90/180 day checks, transit requirements, and travel distance calculations for every stop.",
+    "faqs": [
+      {
+        "q": "How does the multi-country route planner check visa rules?",
+        "a": "Add your stops and reorder them to see entry requirements, stay limits, and transit checks automatically updated for each country."
+      },
+      {
+        "q": "Does the planner track Schengen 90/180 days across stops?",
+        "a": "Yes. It adds up days spent inside the Schengen Area along your itinerary so you stay safely within the 90/180 day limit."
+      },
+      {
+        "q": "Can I check transit visa requirements between countries?",
+        "a": "Yes. Each leg of the route highlights whether you may need a transit check before continuing to your next destination."
+      },
+      {
+        "q": "Does it show travel distances on a route map?",
+        "a": "Yes. Stops are mapped visually with distances calculated between consecutive cities and countries."
+      },
+      {
+        "q": "Is the Vizamigo Route Planner free to use?",
+        "a": "Yes. Planning itineraries, checking visa rules, and viewing ready-made trips or digital nomad hubs are completely free in your browser."
+      }
+    ]
+  },
+  "/de/plan/": {
+    "title": "Routenplaner für Mehrländerreisen | Vizamigo",
+    "description": "Planen Sie Mehrländerreisen mit automatischer Prüfung von Visaregeln, Schengen 90/180, Transit und Entfernungen für jeden Stopp Ihrer Route.",
+    "faqs": [
+      {
+        "q": "Wie prüft der Routenplaner Visaregeln für mehrere Länder?",
+        "a": "Füge Stopps hinzu und sortiere sie per Drag-and-Drop; Einreiseregeln, Aufenthaltsdauer und Transit werden für jedes Land automatisch aktualisiert."
+      },
+      {
+        "q": "Zählt der Planer die Schengen-90/180-Tage mit?",
+        "a": "Ja. Alle Tage im Schengen-Raum werden entlang deiner Route zusammengerechnet, damit du das 90/180-Limit nicht überschreitest."
+      },
+      {
+        "q": "Werden auch Transitanforderungen geprüft?",
+        "a": "Ja. Für jeden Abschnitt der Reise weist der Planer auf mögliche Transitbestimmungen hin."
+      },
+      {
+        "q": "Zeigt der Planer Entfernungen auf einer Karte an?",
+        "a": "Ja. Deine Route erscheint auf einer übersichtlichen Karte inklusive Entfernungen zwischen den einzelnen Stopps."
+      },
+      {
+        "q": "Ist der Routenplaner von Vizamigo kostenlos?",
+        "a": "Ja. Du kannst unbegrenzt Routen entwerfen, fertige Reisen ansehen und Nomaden-Hubs kostenlos im Browser erkunden."
+      }
+    ]
+  },
+  "/es/plan/": {
+    "title": "Planificador de rutas y visados Schengen | Vizamigo",
+    "description": "Crea rutas de viaje revisando visados, distancias y el límite de días Schengen 90/180. Incluye mapa de ruta y recursos para nómadas digitales.",
+    "faqs": [
+      {
+        "q": "¿Cómo revisa los visados el planificador de rutas?",
+        "a": "Añade paradas y ordénalas para ver al instante los requisitos de entrada, los límites de estancia y el tránsito de cada país."
+      },
+      {
+        "q": "¿El planificador calcula los días Schengen 90/180?",
+        "a": "Sí. Suma los días que pasas en el espacio Schengen a lo largo del itinerario para evitar superar el límite de 90 días en 180."
+      },
+      {
+        "q": "¿Incluye comprobación de tránsito entre destinos?",
+        "a": "Sí. Cada tramo indica posibles requisitos de tránsito antes de volar o cruzar al siguiente país."
+      },
+      {
+        "q": "¿Puedo ver las distancias en un mapa de ruta?",
+        "a": "Sí. El itinerario se dibuja sobre un mapa interactivo con las distancias calculadas entre cada parada."
+      },
+      {
+        "q": "¿El planificador de rutas es gratuito?",
+        "a": "Sí. Crear itinerarios, consultar rutas listas y explorar centros para nómadas digitales es gratis y funciona en el navegador."
+      }
+    ]
+  },
+  "/pt/plan/": {
+    "title": "Planejador de roteiros e vistos Schengen | Vizamigo",
+    "description": "Planejador de roteiros com mapa, vistos e controle de dias Schengen 90/180. Organize paradas e veja distâncias e trânsito entre os países.",
+    "faqs": [
+      {
+        "q": "Como o planejador verifica as regras de visto?",
+        "a": "Adicione paradas e reordene o roteiro para consultar requisitos de entrada, prazos de permanência e trânsito de cada país."
+      },
+      {
+        "q": "Ele soma os dias da regra Schengen 90/180?",
+        "a": "Sim. O total de dias no espaço Schengen é atualizado conforme o roteiro para ajudar você a respeitar o limite de 90/180 dias."
+      },
+      {
+        "q": "O planejador avisa sobre requisitos de trânsito?",
+        "a": "Sim. Cada trecho do itinerário destaca possíveis exigências de trânsito antes de seguir para o próximo destino."
+      },
+      {
+        "q": "As distâncias aparecem no mapa do roteiro?",
+        "a": "Sim. O percurso é exibido em mapa visual com as distâncias entre as paradas selecionadas."
+      },
+      {
+        "q": "O planejador de roteiros é gratuito?",
+        "a": "Sim. Montar itinerários, ver roteiros prontos e consultar polos para nômades digitais é totalmente grátis no navegador."
+      }
+    ]
   }
 }
