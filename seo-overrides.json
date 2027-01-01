@@ -72,5 +72,81 @@
         "a": "Да. Все визовые гиды, калькулятор Шенгена и планировщик маршрута доступны бесплатно прямо в браузере без регистрации."
       }
     ]
+  },
+  "/de/track/": {
+    "title": "Schengen 90/180 & UK 180/365 Tracker Tool | Vizamigo",
+    "faqs": [
+      {
+        "q": "Wie funktioniert die Schengen-90/180-Tage-Regel?",
+        "a": "Im Schengen-Raum darfst du innerhalb eines rollierenden Zeitraums von 180 Tagen höchstens 90 Tage bleiben. Der Rechner zählt automatisch deine Resttage."
+      },
+      {
+        "q": "Unterstützt das Tool auch die UK-180/365-Regel?",
+        "a": "Ja. Neben Schengen 90/180 kannst du auch UK 180/365 sowie eigene Aufenthaltsregeln parallel verfolgen."
+      },
+      {
+        "q": "Werden meine Reisedaten auf einen Server hochgeladen?",
+        "a": "Nein. Alle Daten, Buchungen, Ablaufhinweise und Berechnungen bleiben lokal auf deinem Gerät gespeichert."
+      },
+      {
+        "q": "Kann ich Ablaufdaten von Pass und Visum verwalten?",
+        "a": "Ja. Die Reise-Wallet erinnert dich rechtzeitig an bevorstehende Ablaufdaten deines Reisepasses, deines Visums oder deiner Dokumente."
+      },
+      {
+        "q": "Was bringt das 183-Tage-Steuertracking?",
+        "a": "Es zeigt dir übersichtlich, wie viele Tage du in einem Land verbracht hast, um die steuerliche 183-Tage-Grenze im Blick zu behalten."
+      }
+    ]
+  },
+  "/es/track/": {
+    "description": "Seguimiento y tracker de estancia Schengen 90/180 y Reino Unido. Incluye gestión de presupuesto, reservas y control fiscal de 183 días en tu dispositivo.",
+    "faqs": [
+      {
+        "q": "¿Cómo funciona la regla Schengen 90/180?",
+        "a": "Puedes permanecer hasta 90 días dentro de cualquier periodo móvil de 180 días en el espacio Schengen. La calculadora muestra tus días restantes al instante."
+      },
+      {
+        "q": "¿También incluye la regla del Reino Unido 180/365?",
+        "a": "Sí. Además de Schengen 90/180, puedes controlar el límite del Reino Unido y añadir reglas personalizadas para otros destinos."
+      },
+      {
+        "q": "¿Mis documentos y reservas se suben a algún servidor?",
+        "a": "No. Todo el seguimiento, alertas de caducidad, presupuestos y reservas se guardan de forma privada directamente en tu dispositivo."
+      },
+      {
+        "q": "¿Sirve para recibir avisos de caducidad de pasaporte y visado?",
+        "a": "Sí. La cartera de viaje registra fechas de vencimiento para evitar problemas antes de reservar vuelos o cruzar fronteras."
+      },
+      {
+        "q": "¿Para qué sirve el control fiscal de 183 días?",
+        "a": "Te ayuda a llevar la cuenta exacta de los días pasados en cada país para vigilar el umbral habitual de residencia fiscal."
+      }
+    ]
+  },
+  "/pt/track/": {
+    "title": "Tracker de Viagem: Regras Schengen 90/180 | Vizamigo",
+    "description": "Tracker para regras Schengen 90/180 e Reino Unido 180/365. Gerencie alertas de vencimento, reservas, orçamento e o controle fiscal de 183 dias.",
+    "faqs": [
+      {
+        "q": "Como funciona a regra Schengen 90/180?",
+        "a": "Você pode permanecer até 90 dias em qualquer janela móvel de 180 dias no espaço Schengen. A calculadora mostra automaticamente seus dias restantes."
+      },
+      {
+        "q": "O tracker também acompanha a regra UK 180/365?",
+        "a": "Sim. Além de Schengen 90/180, você pode monitorar o limite do Reino Unido 180/365 e configurar regras próprias para outros países."
+      },
+      {
+        "q": "Meus dados de viagem ficam salvos em algum servidor?",
+        "a": "Não. Todas as datas, alertas de vencimento, reservas e orçamentos ficam armazenados localmente e com privacidade no seu dispositivo."
+      },
+      {
+        "q": "Consigo acompanhar o vencimento do passaporte e do visto?",
+        "a": "Sim. A carteira de viagem exibe alertas de validade para ajudar você a renovar documentos antes da próxima viagem."
+      },
+      {
+        "q": "Como funciona o controle fiscal de 183 dias?",
+        "a": "Ele soma os dias passados em cada país para facilitar o acompanhamento do limite comum de residência fiscal de 183 dias."
+      }
+    ]
   }
 }
