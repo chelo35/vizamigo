@@ -514,7 +514,10 @@ async function main() {
           const v = getCountryVisual(code, lang);
           const s480 = getOptimizedImageUrl(v.image, { width: 480 });
           const s720 = getOptimizedImageUrl(v.image, { width: 720 });
-          return `<section class="vzs-chero"><img src="${s720}" srcset="${s480} 480w, ${s720} 720w" sizes="100vw" alt="${esc([name, v.landmark].filter(Boolean).join(': '))}" fetchpriority="high" /><div class="vzs-wrap vzs-chero-in">${eyebrow(lang, [EYEBROW[lang], region])}${h1(name, meta.h1.replace(name, '').replace(/^[\s:—–-]+|[\s:—–-]+$/g, '').replace(/\s+(?:(?:de|para|por|en|em)(?:\s+(?:o|a|os|as|el|la|los|las))?|do|da|dos|das|no|na|nos|nas)$/i, '').trim())}${cap ? `<p>${esc(capitalName(code, lang, cap))}</p>` : ''}</div></section>`;
+          const h1Tail = lang === 'ru'
+            ? (meta.h1.startsWith(name) ? meta.h1.slice(name.length).replace(/^[\s:—–-]+|[\s:—–-]+$/g, '') : meta.h1)
+            : meta.h1.replace(name, '').replace(/^[\s:—–-]+|[\s:—–-]+$/g, '').replace(/\s+(?:(?:de|para|por|en|em)(?:\s+(?:o|a|os|as|el|la|los|las))?|do|da|dos|das|no|na|nos|nas)$/i, '').trim();
+          return `<section class="vzs-chero"><img src="${s720}" srcset="${s480} 480w, ${s720} 720w" sizes="100vw" alt="${esc([name, v.landmark].filter(Boolean).join(': '))}" fetchpriority="high" /><div class="vzs-wrap vzs-chero-in">${eyebrow(lang, [EYEBROW[lang], region])}${h1(name, h1Tail)}${cap ? `<p>${esc(capitalName(code, lang, cap))}</p>` : ''}</div></section>`;
         })(),
         // ikili pasaport sayfası: genel ülke/turizm rehberi yok (düz ülke sayfasında); yalnızca bu ikiliye özgü özet + SSS + genel rehbere tek bağlantı
         nav: navBlock(lang, passPage

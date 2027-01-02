@@ -219,9 +219,10 @@ const FORMS: Record<string, [string, string, string]> = {
 const idx = { acc: 0, loc: 1, gen: 2 } as const;
 /** Ülke adının istenen hali; bilinmiyorsa adın kendisi. */
 export const ruForm = (name: string, which: 'acc' | 'loc' | 'gen'): string => FORMS[name]?.[idx[which]] ?? name;
-/** "в Таиланд" / "во Францию" (acc) ya da "в Таиланде" / "во Франции" (loc) */
+/** "в Таиланд" / "во Францию" / "на Кипр" (acc) ya da "в Таиланде" / "во Франции" / "на Кипре" (loc) */
 export const ruIn = (name: string, which: 'acc' | 'loc'): string => {
   const f = ruForm(name, which);
+  if (/^(Кипр|Шри-Ланк|Куб|Филиппин|Мальдив|Сейшел|Багам|Ямайк|Мальт|Маврики|Тайван)/.test(f)) return `на ${f}`;
   return `${/^(Фр|Вь|Вт|Вл)/.test(f) ? 'во' : 'в'} ${f}`;
 };
 /** родительный: "граждан Казахстана", "для Таиланда" */

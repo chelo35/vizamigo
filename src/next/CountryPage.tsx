@@ -118,7 +118,8 @@ const CountryHero: React.FC<{ code: string; passport: string; pairPassport?: str
   const geog = useMemo(() => getCountryGeography(code, language), [code, language]);
   const days = stayDays(item);
   // ikili pasaport sayfasında H1 pasaport adını taşır (ör. "Spanien für Schweizer: Einreise & Visum 2026")
-  const h1Rest = getCountryNaturalH1(name, language as SupportedLanguage, pairPassport && pairPassport !== code ? pairPassport : undefined).replace(name, '').replace(/^[\s,:]+|[\s,:]+$/g, '');
+  const rawH1 = getCountryNaturalH1(name, language as SupportedLanguage, pairPassport && pairPassport !== code ? pairPassport : undefined);
+  const h1Rest = rawH1.startsWith(name) ? rawH1.slice(name.length).replace(/^[\s,:—–-]+|[\s,:—–-]+$/g, '') : rawH1;
   // Kapak videosu: hareket azaltma / veri tasarrufu açık değilse, fotoğraf yüklendikten sonra gelir
   const [heroVideo, setHeroVideo] = useState('');
   useEffect(() => {
@@ -766,7 +767,8 @@ const CountryPageInner: React.FC<Props & { data: CountryBundle }> = ({ code, pas
   const answer = generateDirectAnswerSnippet(name, passName, item?.cat || 'visa', stayText, !!item?.id, lang);
   // ikili pasaport sayfası (/:dil/:ülke/:pasaport): yalnızca bu ikiliye özgü içerik; genel ülke rehberi düz ülke sayfasında
   const pair = !!pinnedPassport && pinnedPassport !== code;
-  const h1Rest = getCountryNaturalH1(name, lang, pair ? pinnedPassport! : undefined).replace(name, '').replace(/^[\s,:]+|[\s,:]+$/g, '');
+  const rawH1 = getCountryNaturalH1(name, lang, pair ? pinnedPassport! : undefined);
+  const h1Rest = rawH1.startsWith(name) ? rawH1.slice(name.length).replace(/^[\s,:—–-]+|[\s,:—–-]+$/g, '') : rawH1;
   const published = readSeoOverride();
   const faqFixed: { q: string; a: string }[] = [
     { q: l(`${passName} vatandaşları ${trDat(name)} vizesiz gidebilir mi?`, `Do ${passName} citizens need a visa for ${name}?`, `Brauchen Staatsbürger aus ${passName} ein Visum für ${name}?`, `¿Necesitan visado los ciudadanos de ${passName} para ${name}?`, `Нужна ли виза ${ruIn(name, 'acc')} гражданам ${ruOf(passName)}?`, `Cidadãos de ${passName} precisam de visto para ${name}?`), a: answer },
